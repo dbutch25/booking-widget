@@ -1,0 +1,28 @@
+mutation RemoveCartOffer($input: RemoveCartOfferInput!) {
+    removeCartOffer(input: $input) {
+        cart {
+            id
+            errors {
+                code
+                description
+                message
+            }
+            offers {
+                applied
+                code
+                id
+                name
+            }
+            summary {
+                discountAmount
+                gratuityAmount
+                paymentMethodRequired
+                subtotal
+                taxAmount
+                total
+                depositAmount
+                deposit
+            }
+        }
+    }
+}

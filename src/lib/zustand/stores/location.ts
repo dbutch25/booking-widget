@@ -1,0 +1,30 @@
+/**
+ * `locationStore`
+ *
+ * This is a location store where the initial location is stored on the
+ * select-location screen,
+ * store only the information needed, currently only storing the location id,
+ * will store more as needed.
+ */
+
+import { create } from 'zustand'
+
+type LocationStore = {
+    locationId?: string
+    locationName?: string
+    addressLine?: string
+    phoneNumber?: string
+    setLocation: (
+        location: string,
+        locationName: string,
+        addressLine: string,
+        phoneNumber: string
+    ) => void
+    unsetLocation: () => void
+}
+
+export const useLocationStore = create<LocationStore>((set) => ({
+    setLocation: (locationId, locationName, addressLine, phoneNumber) =>
+        set({ locationId, locationName, addressLine, phoneNumber }),
+    unsetLocation: () => set({ locationId: undefined }),
+}))

@@ -1,0 +1,16 @@
+query CartBookableTimes(
+    $cartId: ID!
+    $searchDate: Date!
+    $tz: Tz
+    $staffVariantIds: [ID!]
+) {
+    cartBookableTimes(
+        id: $cartId
+        searchDate: $searchDate
+        tz: $tz
+        staffVariantIds: $staffVariantIds
+    ) {
+        id
+        startTime
+    }
+}

@@ -1,0 +1,54 @@
+query GetStaffVariant($cartId: ID!, $itemId: ID!) {
+    cart(id: $cartId) {
+        id
+        selectedItems {
+            addons {
+                id
+                name
+                listPriceRange {
+                    max
+                    min
+                }
+            }
+            id
+            item {
+                id
+                name
+            }
+        }
+        availableItem(id: $itemId) {
+            id
+
+            ... on CartAvailableBookableItem {
+                name
+                description
+                optionGroups {
+                    id
+                    name
+                    description
+                    minLimit
+                    maxLimit
+                    options {
+                        id
+                        name
+                        description
+                        priceDelta
+                        groupId
+                    }
+                }
+                staffVariants {
+                    id
+                    price
+                    duration
+
+                    staff {
+                        firstName
+                        lastName
+                        bio
+                        id
+                    }
+                }
+            }
+        }
+    }
+}

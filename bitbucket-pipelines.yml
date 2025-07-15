@@ -1,0 +1,113 @@
+image: node:20-bullseye-slim
+options:
+  docker: true
+  max-time: 20
+
+definitions:
+  caches:
+    sonar: ~/.sonar/cache # Caching SonarCloud artifacts will speed up your buildd
+  steps:
+    - step: &update-env
+        name: Update env on vercel
+        image: python:3
+        oidc: true
+        script:
+          - pip3 install requests boto3
+          - export AWS_ROLE_ARN=arn:aws:iam::${AWS_ACC_ID}:role/aws-bitbucket-oidc-role
+          - export AWS_WEB_IDENTITY_TOKEN_FILE=$(pwd)/web-identity-token
+          - echo $BITBUCKET_STEP_OIDC_TOKEN > $(pwd)/web-identity-token
+          - python3 deploy_env.py ${ENV_NAME} ${VERCEL_TOKEN} ${VERCEL_PROJECT_ID} ${VERCEL_ORG_ID}
+    - step: &vercel-deployment
+        name: Build and deploy on vercel
+        caches:
+          - node        
+        script:
+          - npm install --global vercel
+          - vercel --token ${VERCEL_TOKEN} --yes --scope ${VERCEL_SCOPE} --prod > deployment-url.txt
+          # - vercel --token ${VERCEL_TOKEN} --scope ${VERCEL_SCOPE} alias "$(cat deployment-url.txt)" ${URL}
+
+    - step: &build-test-sonarqube
+        name: Build, test and analyze on SonarQube
+        clone:
+          depth: full        
+        caches:
+          - node
+          - sonar
+        script:
+          - corepack enable
+          - corepack prepare pnpm@latest-8 --activate
+          - pnpm install
+          - pnpm run coverage        
+          - pipe: sonarsource/sonarqube-scan:3.1.0
+            variables:
+              SONAR_HOST_URL: ${SONAR_HOST_URL}
+              SONAR_TOKEN: ${SONAR_TOKEN}
+        services:
+          - docker
+
+    - step: &check-quality-gate-sonarqube
+        name: Check the Quality Gate on SonarQube
+        clone:
+          depth: full      
+        script:
+          - pipe: sonarsource/sonarqube-quality-gate:1.1.0
+            variables:
+              SONAR_HOST_URL: ${SONAR_HOST_URL}
+              SONAR_TOKEN: ${SONAR_TOKEN}
+        services:
+          - docker
+  services:
+    docker:
+      memory: 2048
+
+pipelines: # More info here: https://confluence.atlassian.com/bitbucket/configure-bitbucket-pipelines-yml-792298910.html
+  branches:
+    master:
+      - step: *build-test-sonarqube
+      - step: *check-quality-gate-sonarqube
+
+    develop:
+      - step: *build-test-sonarqube
+      - step: *check-quality-gate-sonarqube
+      - stage:
+          name: Deploy to DEV
+          deployment: Dev
+          steps:          
+            - step:
+                <<: *update-env
+                name: Update env for dev environment on vercel
+            - step:
+                <<: *vercel-deployment
+                name: Build and deploy to dev environment
+
+    staging:
+      - stage:
+          name: Deploy to Staging
+          deployment: Staging
+          steps:
+            - step:
+                <<: *update-env
+                name: Update env for staging environment on vercel
+            - step:
+                <<: *vercel-deployment
+                name: Build and deploy to staging environment
+
+  pull-requests:
+    '**':
+      - step: *build-test-sonarqube
+      - step: *check-quality-gate-sonarqube
+
+  custom:
+    deploy-terraform-prod-env:
+      import: terraform-pipelines:main:terraform-prod-env
+    deploy-to-production:
+      - stage:
+          name: Deploy to Production
+          deployment: Production
+          steps:
+            - step:
+                <<: *update-env
+                name: Update env for Production environment on vercel
+            - step:
+                <<: *vercel-deployment
+                name: Build and deploy to Production environment

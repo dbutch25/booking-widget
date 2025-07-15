@@ -1,0 +1,36 @@
+// This file configures the initialization of Sentry on the server.
+// The config you add here will be used whenever the server handles a request.
+// https://docs.sentry.io/platforms/javascript/guides/nextjs/
+
+import * as Sentry from '@sentry/nextjs'
+import packageJson from './package.json'
+
+Sentry.init({
+    dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+    environment: process.env.NEXT_PUBLIC_APP_ENV,
+    release: packageJson.version,
+
+    // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
+    tracesSampleRate: 1,
+
+    // Setting this option to true will print useful information to the console while you're setting up Sentry.
+    debug: false,
+
+    // To ignore local development transactions
+    beforeSendTransaction(event) {
+        if (event.request?.url?.includes('localhost')) {
+            return null
+        }
+
+        return event
+    },
+
+    // To ignore local development events
+    beforeSend: (event) => {
+        if (event.request?.url?.includes('localhost')) {
+            return null
+        }
+
+        return event
+    },
+})

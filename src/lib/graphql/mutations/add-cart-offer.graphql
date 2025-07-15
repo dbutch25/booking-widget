@@ -1,0 +1,34 @@
+mutation AddCartOffer($input: AddCartOfferInput!) {
+    addCartOffer(input: $input) {
+        offer {
+            applied
+            code
+            id
+            name
+        }
+        cart {
+            id
+            errors {
+                code
+                description
+                message
+            }
+            offers {
+                applied
+                code
+                id
+                name
+            }
+            summary {
+                discountAmount
+                gratuityAmount
+                paymentMethodRequired
+                subtotal
+                taxAmount
+                total
+                depositAmount
+                deposit
+            }
+        }
+    }
+}

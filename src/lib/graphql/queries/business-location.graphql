@@ -1,0 +1,39 @@
+query BusinessLocations($take: Int, $endCursor: String) {
+    business {
+        locations(first: $take, after: $endCursor) {
+            pageInfo {
+                hasNextPage
+                endCursor
+            }
+            edges {
+                node {
+                    id
+                    name
+                    address {
+                        line1
+                        line2
+                        province
+                        city
+                        state
+                        zip
+                    }
+                    phoneNumber
+                }
+            }
+        }
+        onlineGiftCardSettings {
+            giftCardDesigns {
+                id
+                design {
+                    id
+                    name
+                    foregroundText
+                    backgroundColor
+                    image
+                }
+                selected
+            }
+        }
+        tz
+    }
+}

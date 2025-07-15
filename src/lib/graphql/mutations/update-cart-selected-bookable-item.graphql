@@ -1,0 +1,86 @@
+mutation UpdateCartSelectedBookableItem(
+    $input: UpdateCartSelectedBookableItemInput!
+) {
+    updateCartSelectedBookableItem(input: $input) {
+        cart {
+            id
+            selectedItems {
+                id
+                discountAmount
+                price
+                taxAmount
+                lineTotal
+                availablePaymentMethods {
+                    ... on CartItemVoucherPaymentMethod {
+                        availableCount
+                        __typename
+                    }
+                }
+                item {
+                    id
+                    name
+                    ... on CartAvailableBookableItem {
+                        listDuration
+                        listPriceRange {
+                            max
+                            min
+                            variable
+                        }
+                    }
+                }
+                ... on CartGiftCardItem {
+                    emailFulfillment {
+                        deliveryDate
+                        id
+                        messageFromSender
+                        recipientEmail
+                        recipientName
+                        senderName
+                    }
+                    giftCardDesign {
+                        backgroundColor
+                        foregroundText
+                        id
+                        image
+                    }
+                    lineTotal
+                    price
+                    taxAmount
+                    id
+                    item {
+                        id
+                        name
+                    }
+                }
+                ... on CartBookableItem {
+                    selectedOptions {
+                        id
+                        name
+                        priceDelta
+                    }
+                    selectedStaffVariant {
+                        id
+                        staff {
+                            displayName
+                            id
+                        }
+                    }
+                    startTime
+                }
+                selectedPaymentMethod {
+                    __typename
+                    ... on CartItemCardPaymentMethod {
+                        cardBrand
+                        cardLast4
+                        cardExpMonth
+                        cardExpYear
+                        cardHolder
+                        cardIsDefault
+                        cardIsDefault
+                        id
+                    }
+                }
+            }
+        }
+    }
+}

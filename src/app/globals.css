@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+
+@layer components {
+    .card-outlined {
+        @apply cursor-pointer rounded-sm border-2 border-border-secondary bg-white px-4 py-4 outline-none transition-all duration-300 hover:border-border-primary;
+    }
+
+    .accordian-trigger .accordian-icon {
+        transition: transform 300ms;
+    }
+    .accordian-trigger[data-state='open'] > .accordian-icon {
+        transform: rotate(180deg);
+    }
+}
+
+@layer base {
+    :root,
+    #theme-wrapper {
+        --primary: #003e87;
+        --secondary: #b3b6f6;
+        --neutral-100: #222222;
+        --neutral-80: #666666;
+        --neutral-50: #999999;
+        --neutral-40: #cccccc;
+        --neutral-30: #ebebeb;
+        --neutral-20: #f7f7f7;
+        --neutral-10: #fafafa;
+        --white: #ffffff;
+        --success: #007b00;
+        --success-10: #f7fef7;
+        --error: #e00e00;
+        --error-10: #fff6f6;
+        --warning: #e8b931;
+        --warning-10: #fdf8e8;
+        --info: #3271e5;
+        --info-10: #e9f1fd;
+        --radius: 8px;
+    }
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url(../assets/fonts/inter/Inter.ttf);
+}
+
+.spinner svg {
+    width: 32px !important;
+    height: 32px !important;
+}
