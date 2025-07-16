@@ -4,7 +4,7 @@ import { useCartStore } from '@/lib/zustand/stores/cart'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
 import { useUserStore } from '@/lib/zustand/stores/user'
 import { BLVD_ERROR, FORMATTED_ERROR } from '@/utils/constant'
-import { formatErrorMessage } from '@/utils/helpers'
+import { addCountryCode, formatErrorMessage } from '@/utils/helpers'
 import {
     useAnalytics,
     useRedirect,
@@ -21,6 +21,7 @@ import {
     sendVerificationCodeViaPhoneNumberAction,
 } from './auth.server'
 import { useReserveCartBookableItems } from './cart'
+import { useSubscribeKlaviyo } from './klaviyo'
 
 /**
  *
@@ -277,6 +278,7 @@ export const useCreateUser = () => {
             locationName: state.cart?.location?.name,
         }))
     )
+    const { subscribeToKlaviyo } = useSubscribeKlaviyo()
 
     const { mutate: createUser, isPending: isCreateUserPending } = useMutation({
         mutationKey: ['create-user'],
@@ -309,7 +311,18 @@ export const useCreateUser = () => {
                         email_id: variables.email,
                     },
                     true
-                ) /** Analytic event ends */
+                )
+                if (variables.newsLetter) {
+                    subscribeToKlaviyo({
+                        values: {
+                            email: variables.email,
+                            firstName: variables.firstName,
+                            lastName: variables.lastName,
+                            mobilePhone: addCountryCode(variables.phoneNumber),
+                        },
+                    })
+                }
+                /** Analytic event ends */
 
                 sendVerificationViaEmail(variables.email)
             }
