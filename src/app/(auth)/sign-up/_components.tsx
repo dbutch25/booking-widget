@@ -22,7 +22,6 @@ import {
     useCreateUser,
     useSendVerificationCode,
 } from '@/lib/react-query/mutations/auth'
-import { useBusinessConfig } from '@/lib/react-query/queries/business-config.client'
 import { cn } from '@/lib/tailwind'
 import { formatPhoneNumber } from '@/utils/helpers'
 import { EMAIL_REGEX, US_PHONE_REGEX } from '@/utils/regex'
@@ -57,7 +56,6 @@ const formSchema = z
 export type SignUpFormType = z.infer<typeof formSchema>
 
 export const SignUpForm = () => {
-    const { data: config } = useBusinessConfig()
     const { createUser, isCreateUserPending } = useCreateUser()
     const { isEmailVerificationIsPending } = useSendVerificationCode()
     const form = useForm<SignUpFormType>({
@@ -183,11 +181,11 @@ export const SignUpForm = () => {
                                     </FormControl>
                                     <FormLabel className="!mt-0">
                                         <Typography>
-                                            By sharing your email address you’re
-                                            signing up to receive news and
-                                            special offers from [
-                                            {config?.businessName}]. You can
-                                            unsubscribe at any time.
+                                            By entering your email and phone
+                                            number, you’re joining the Myo
+                                            community. We’ll occasionally send
+                                            you updates, insights, and special
+                                            offers. Unsubscribe anytime.
                                         </Typography>
                                     </FormLabel>
                                 </FormItem>

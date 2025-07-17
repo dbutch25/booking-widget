@@ -15,6 +15,7 @@ import {
     useCreateCart,
     useReserveCartBookableItems,
 } from '@/lib/react-query/mutations/cart'
+import { useTriggerKlaviyoEvent } from '@/lib/react-query/mutations/klaviyo'
 
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
@@ -95,6 +96,7 @@ export const StepContinue = () => {
         redirect('treatment-info-change-date')
     }
     const updateCartClientInformation = useUpdateCartClientInformation()
+    const { triggerKlaviyoEvent } = useTriggerKlaviyoEvent()
 
     const getLabel = useMemo(() => {
         if (currentStep === 'treatment-info-change-date') {
@@ -208,6 +210,12 @@ export const StepContinue = () => {
         }
         if (serviceCategory === CategoryType.Service) {
             sendEvent('service_menu_viewed', payload)
+            triggerKlaviyoEvent({
+                event: 'Booking Started',
+                properties: {
+                    location_selected: location?.name,
+                },
+            })
         }
         if (
             serviceCategory === CategoryType.MembershipPlan ||
@@ -221,6 +229,12 @@ export const StepContinue = () => {
         if (serviceCategory === CategoryType.GiftCard) {
             /** Analytics Starts */
             sendEvent('gift_card_selected', payload)
+            triggerKlaviyoEvent({
+                event: 'Gift Card Selected',
+                properties: {
+                    location_selected: location?.name,
+                },
+            })
             /** Analytics Ends */
             const giftCardItem = availableItems.find(
                 (item) => item.categoryType === CategoryType.GiftCard

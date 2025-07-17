@@ -9,7 +9,6 @@ import { Typography } from '@/components/ui/typography'
 import { useSendVerificationCode } from '@/lib/react-query/mutations/auth'
 import { cn } from '@/lib/tailwind'
 import { formatPhoneNumber } from '@/utils/helpers'
-import { useRedirect } from '@/utils/hooks'
 import {
     CONVERT_TO_NUMERIC,
     EMAIL_REGEX,
@@ -45,7 +44,6 @@ export const LoginForm = ({
 }: {
     fromConfirmAndBook?: boolean
 }) => {
-    const redirect = useRedirect()
     const {
         isEmailVerificationIsPending,
         sendVerificationViaEmail,
@@ -85,10 +83,6 @@ export const LoginForm = ({
                 sendVerificationViaEmail(values.phoneOrEmail)
             }
         }
-    }
-
-    const handleContinueAsGuest = () => {
-        redirect('service-menu')
     }
 
     return (
@@ -156,25 +150,6 @@ export const LoginForm = ({
                     </Button>
                 </form>
             </Form>
-            {/* Continue as Guest to be enabled based on feature flag */}
-            {!fromConfirmAndBook && (
-                <div className="px-6">
-                    <Typography
-                        className="text-center pb-4"
-                        variant={'body'}
-                        weight={'semi-bold'}
-                    >
-                        OR
-                    </Typography>
-                    <Button
-                        variant={'outline'}
-                        size={'full'}
-                        onClick={handleContinueAsGuest}
-                    >
-                        Continue as Guest
-                    </Button>
-                </div>
-            )}
         </div>
     )
 }
