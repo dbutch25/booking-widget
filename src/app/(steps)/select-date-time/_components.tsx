@@ -350,10 +350,7 @@ export const TimeSelection = () => {
                     availability for the selected date
                 </Typography>
                 <Typography variant={'body'}>
-                    Please select another date or{' '}
-                    <button className="underline underline-offset-2">
-                        see next available date.
-                    </button>
+                    Please select another date
                 </Typography>
             </div>
         )

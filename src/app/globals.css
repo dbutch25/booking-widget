@@ -14,7 +14,7 @@ body {
 
 @layer components {
     .card-outlined {
-        @apply cursor-pointer rounded-sm border-2 border-border-secondary bg-white px-4 py-4 outline-none transition-all duration-300 hover:border-border-primary;
+        @apply cursor-pointer rounded-sm border-2 border-border-secondary bg-white px-4 py-4 outline-none transition-all duration-300;
     }
 
     .accordian-trigger .accordian-icon {

@@ -2,7 +2,7 @@ import { VerificationForm } from './_components'
 
 export default function VerificationCodePage() {
     return (
-        <section>
+        <section className="h-full overflow-auto">
             <VerificationForm />
         </section>
     )

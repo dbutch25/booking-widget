@@ -1,6 +1,6 @@
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/ // NOSONAR
 
-export const US_PHONE_REGEX = /^[2-9]\d{2} [2-9]\d{2} \d{4}$/
+export const PHONE_NUMBER_REGEX = /^\+?\d{10,13}$/
 
 export const CARD_NUMBER_REGEX =
     /^(?:4\d{3}(?: \d{4}){3}|5[1-5]\d{2}(?: \d{4}){3}|2[2-7]\d{2}(?: \d{4}){3}|3[47]\d{2} \d{6} \d{5}|6(?:011|5\d{2})(?: \d{4}){3} 3(?:0[0-5]\d{11}(?:\d{2})?|[689]\d{12}) |(?:2131|1800|35\d{2} \d{4} \d{4} \d{4}))$/ // NOSONAR

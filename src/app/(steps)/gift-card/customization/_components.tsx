@@ -6,6 +6,7 @@ import { Form, FormControl, FormField, FormItem } from '@/components/ui/form'
 import { Textarea } from '@/components/ui/textarea'
 import { Typography } from '@/components/ui/typography'
 import {
+    CategoryType,
     CreateCartGiftCardItemEmailFulfillmentInput,
     GiftCardDesign as GiftCardDesignType,
 } from '@/lib/graphql/types'
@@ -13,11 +14,13 @@ import { useCreateCartGiftCardItemEmailFulfillment } from '@/lib/react-query/mut
 import { useBusinessLocation } from '@/lib/react-query/queries/business-location.client'
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
+import { useGlobalStore } from '@/lib/zustand/stores/global'
 import { formatPrice } from '@/utils/helpers'
 import { TZDate } from '@date-fns/tz'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format } from 'date-fns'
 import Image from 'next/image'
+import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { useShallow } from 'zustand/shallow'
@@ -48,6 +51,11 @@ export const GiftCardCustomization = () => {
             updateGiftCardDesign: state.updateGiftCardDesign,
         }))
     )
+    const { serviceCategory } = useGlobalStore(
+        useShallow((state) => ({
+            serviceCategory: state.serviceCategory,
+        }))
+    )
     const form = useForm<FormSchema>({
         resolver: zodResolver(formSchema),
         defaultValues: {
@@ -57,6 +65,14 @@ export const GiftCardCustomization = () => {
 
     const { errors } = form.formState
     const { data: businessData } = useBusinessLocation()
+    const giftCardDesignOptions = useMemo(() => {
+        if (businessData?.onlineGiftCardSettings) {
+            return businessData?.onlineGiftCardSettings.filter(
+                (item) => item?.selected
+            )
+        }
+        return []
+    }, [businessData?.onlineGiftCardSettings])
 
     const { createCartGiftCardItemEmailFulfillment } =
         useCreateCartGiftCardItemEmailFulfillment()
@@ -66,6 +82,18 @@ export const GiftCardCustomization = () => {
             selectedGiftCardDesign: state.giftCardDesign,
         }))
     )
+
+    useEffect(() => {
+        if (
+            serviceCategory === CategoryType.GiftCard &&
+            !selectedGiftCardDesign?.id &&
+            giftCardDesignOptions.length > 0
+        ) {
+            updateGiftCardDesign(
+                giftCardDesignOptions[0]?.design as GiftCardDesignType
+            )
+        }
+    }, [serviceCategory, selectedGiftCardDesign, giftCardDesignOptions])
 
     const onSubmit = async (values: FormSchema) => {
         const payload: CreateCartGiftCardItemEmailFulfillmentInput = {
@@ -95,10 +123,10 @@ export const GiftCardCustomization = () => {
                 >
                     Customize Gift Card
                 </Typography>
-                {selectedGiftCardDesign?.id && <GiftCardDesign />}
+                <GiftCardDesign />
                 <div className="flex flex-wrap gap-2 items-center justify-center pb-4">
-                    {businessData?.onlineGiftCardSettings.map((item) => {
-                        if (!item?.selected) {
+                    {giftCardDesignOptions.map((item) => {
+                        if (!item) {
                             return null
                         }
                         return (
@@ -131,15 +159,6 @@ export const GiftCardCustomization = () => {
                         )
                     })}
                 </div>
-                {!selectedGiftCardDesign?.id && (
-                    <Typography
-                        className="text-center pb-4"
-                        variant={'body'}
-                        weight={'semi-bold'}
-                    >
-                        Please select a gift card design
-                    </Typography>
-                )}
                 <Form {...form}>
                     <form
                         onSubmit={form.handleSubmit(onSubmit)}

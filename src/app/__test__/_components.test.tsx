@@ -1,6 +1,5 @@
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
-import { useRouter } from 'next/navigation'
 import { useBusinessConfig } from '../../lib/react-query/queries/business-config.client'
 import { Header } from '../_components'
 
@@ -35,6 +34,12 @@ jest.mock('react', () => {
     }
 })
 
+jest.mock('next/navigation', () => ({
+    useRouter: jest.fn(),
+    useParams: jest.fn(),
+    usePathname: jest.fn(),
+}))
+
 jest.mock('next/image', () => ({
     __esModule: true,
     default: ({
@@ -51,27 +56,10 @@ jest.mock('next/image', () => ({
     },
 }))
 
-// Mock the useRouter hook
-jest.mock('next/navigation', () => {
-    const originalModule = jest.requireActual('next/navigation')
-    return {
-        ...originalModule,
-        useRouter: jest.fn(),
-    }
-})
-
 describe('Header', () => {
-    const mockRouterPush = jest.fn()
-
     beforeEach(() => {
         // Reset mock function calls
         jest.clearAllMocks()
-
-        // Mock useRouter
-        ;(useRouter as jest.Mock).mockReturnValue({
-            push: mockRouterPush,
-        })
-
         mockedBusinessConfig.mockReturnValue(mockConfigData)
     })
 

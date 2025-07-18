@@ -1,16 +1,30 @@
 'use client'
+import { SecondaryHeader } from '@/components/common/secondary-header'
 import { Typography } from '@/components/ui/typography'
 import { CategoryType } from '@/lib/graphql/types'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
 import { formatPrice, stringToHtmlEncoder } from '@/utils/helpers'
+import { useRedirect } from '@/utils/hooks'
+import { useEffect } from 'react'
 import { useShallow } from 'zustand/shallow'
 import { MembershipList } from './_membership-components'
 import { ServiceList } from './_service-components'
 
 export const CategoryTypeSwitch = () => {
-    const { categoryType } = useGlobalStore(
-        useShallow((state) => ({ categoryType: state.serviceCategory }))
+    const redirect = useRedirect()
+    const { categoryType, currentStep } = useGlobalStore(
+        useShallow((state) => ({
+            categoryType: state.serviceCategory,
+            currentStep: state.currentStep,
+        }))
     )
+
+    useEffect(() => {
+        if (categoryType === undefined) {
+            redirect('select-location')
+        }
+    }, [currentStep, categoryType])
+
     switch (categoryType) {
         case CategoryType.Service:
             return (
@@ -86,6 +100,17 @@ export const CategoryItemCard = ({
                     }}
                 />
             </Typography>
+        </>
+    )
+}
+
+export const SelectService = () => {
+    return (
+        <>
+            <SecondaryHeader showLocation stepCount={1} />
+            <div className="p-6">
+                <CategoryTypeSwitch />
+            </div>
         </>
     )
 }

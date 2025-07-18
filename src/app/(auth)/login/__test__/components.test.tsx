@@ -1,7 +1,7 @@
 import { ReactQueryProvider } from '@/lib/react-query/provider'
 import '@testing-library/jest-dom'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useSendVerificationCode } from '../../../../lib/react-query/mutations/auth'
 import { LoginForm } from '../_components'
 
@@ -25,6 +25,7 @@ jest.mock('../../../../lib/react-query/mutations/auth', () => ({
 jest.mock('next/navigation', () => ({
     useRouter: jest.fn(),
     useParams: jest.fn(),
+    usePathname: jest.fn(),
 }))
 
 describe('Login Form Component', () => {
@@ -40,6 +41,7 @@ describe('Login Form Component', () => {
         ;(useRouter as jest.Mock).mockReturnValue({
             push: mockRouterPush,
         })
+        ;(usePathname as jest.Mock).mockReturnValue('/path')
         ;(useSendVerificationCode as jest.Mock).mockReturnValue({
             isEmailVerificationIsPending: false,
             sendVerificationViaEmail,

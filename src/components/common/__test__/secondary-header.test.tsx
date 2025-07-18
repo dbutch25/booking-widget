@@ -1,7 +1,7 @@
 import { ReactQueryProvider } from '@/lib/react-query/provider'
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { SecondaryHeader, Stepper } from '../secondary-header'
 
 jest.mock('react', () => {
@@ -26,6 +26,7 @@ jest.mock('next/image', () => ({
 jest.mock('next/navigation', () => ({
     useRouter: jest.fn(),
     useParams: jest.fn(),
+    usePathname: jest.fn(),
 }))
 
 describe('Secondary Header', () => {
@@ -39,6 +40,7 @@ describe('Secondary Header', () => {
         ;(useRouter as jest.Mock).mockReturnValue({
             push: mockRouterPush,
         })
+        ;(usePathname as jest.Mock).mockReturnValue('/path')
     })
 
     it('renders SecondaryHeader', () => {

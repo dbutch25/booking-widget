@@ -1,8 +1,11 @@
 import { ReactQueryProvider } from '@/lib/react-query/provider'
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
-import { useRouter } from 'next/navigation'
-import { usePasswordLessSignIn } from '../../../../lib/react-query/mutations/auth'
+import { usePathname, useRouter } from 'next/navigation'
+import {
+    usePasswordLessSignIn,
+    useSendVerificationCode,
+} from '../../../../lib/react-query/mutations/auth'
 import { useBusinessConfig } from '../../../../lib/react-query/queries/business-config.client'
 import { VerificationForm } from '../_components'
 
@@ -20,12 +23,14 @@ jest.mock('react', () => {
 // Mock hooks
 jest.mock('../../../../lib/react-query/mutations/auth', () => ({
     usePasswordLessSignIn: jest.fn(),
+    useSendVerificationCode: jest.fn(),
 }))
 
 // Mock the useRouter hook
 jest.mock('next/navigation', () => ({
     useRouter: jest.fn(),
     useParams: jest.fn(),
+    usePathname: jest.fn(),
 }))
 
 jest.mock('../../../../lib/react-query/queries/business-config.client')
@@ -62,9 +67,16 @@ describe('Verification Form Component', () => {
         ;(useRouter as jest.Mock).mockReturnValue({
             push: mockRouterPush,
         })
+        ;(usePathname as jest.Mock).mockReturnValue('/path')
         ;(usePasswordLessSignIn as jest.Mock).mockReturnValue({
             isPasswordLessSignIn: false,
             sendVerificationViaEmail,
+        })
+        ;(useSendVerificationCode as jest.Mock).mockReturnValue({
+            isEmailVerificationIsPending: false,
+            sendVerificationViaEmail,
+            isPhoneNumberVerificationIsPending: false,
+            sendVerificationViaPhoneNumber: jest.fn(),
         })
     })
 
