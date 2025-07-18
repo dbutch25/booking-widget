@@ -8,22 +8,19 @@ import Spinner from '@/components/ui/spinner'
 import { Typography } from '@/components/ui/typography'
 import { useSendVerificationCode } from '@/lib/react-query/mutations/auth'
 import { cn } from '@/lib/tailwind'
-import { formatPhoneNumber } from '@/utils/helpers'
-import {
-    CONVERT_TO_NUMERIC,
-    EMAIL_REGEX,
-    IS_NUMERIC,
-    US_PHONE_REGEX,
-} from '@/utils/regex'
+import { useUserStore } from '@/lib/zustand/stores/user'
+import { addCountryCode } from '@/utils/helpers'
+import { EMAIL_REGEX, PHONE_NUMBER_REGEX } from '@/utils/regex'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import { useShallow } from 'zustand/shallow'
 
 const formSchema = z
     .object({
         phoneOrEmail: z.string().refine(
             (value) => {
-                return EMAIL_REGEX.test(value) || US_PHONE_REGEX.test(value)
+                return EMAIL_REGEX.test(value) || PHONE_NUMBER_REGEX.test(value)
             },
             {
                 message: 'Please enter valid email or phone number',
@@ -31,8 +28,10 @@ const formSchema = z
         ),
     })
     .transform((value) => {
-        if (US_PHONE_REGEX.test(value.phoneOrEmail)) {
-            value['phoneOrEmail'] = value.phoneOrEmail.replace(/\s/g, '')
+        if (PHONE_NUMBER_REGEX.test(value.phoneOrEmail)) {
+            value['phoneOrEmail'] = addCountryCode(
+                value.phoneOrEmail.replace(/\s/g, '')
+            )
         }
         return value
     })
@@ -44,6 +43,11 @@ export const LoginForm = ({
 }: {
     fromConfirmAndBook?: boolean
 }) => {
+    const { setLoggedInUserValue } = useUserStore(
+        useShallow((state) => ({
+            setLoggedInUserValue: state.setLoggedInUserValue,
+        }))
+    )
     const {
         isEmailVerificationIsPending,
         sendVerificationViaEmail,
@@ -56,28 +60,12 @@ export const LoginForm = ({
             phoneOrEmail: '',
         },
     })
-    const { setValue } = form
     const { errors, isValid } = form.formState
-
-    /**
-     *
-     * This is custom handleChange mask phone number
-     */
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let input = e.target.value
-
-        // Check if the input contains only numbers (potential phone number)
-        const isNumeric = IS_NUMERIC.test(input.replace(CONVERT_TO_NUMERIC, ''))
-
-        if (isNumeric) {
-            input = formatPhoneNumber(input)
-        }
-        setValue('phoneOrEmail', input, { shouldValidate: true })
-    }
 
     const onSubmit = async (values: FormSchema) => {
         if (values.phoneOrEmail) {
-            if (IS_NUMERIC.test(values.phoneOrEmail)) {
+            setLoggedInUserValue(values.phoneOrEmail)
+            if (PHONE_NUMBER_REGEX.test(values.phoneOrEmail)) {
                 sendVerificationViaPhoneNumber(values.phoneOrEmail)
             } else {
                 sendVerificationViaEmail(values.phoneOrEmail)
@@ -118,7 +106,6 @@ export const LoginForm = ({
                                             errors.phoneOrEmail?.message
                                         }
                                         {...field}
-                                        onChange={handleChange}
                                     />
                                 </FormControl>
                             </FormItem>
@@ -127,8 +114,7 @@ export const LoginForm = ({
                     <div className="bg-surface-secondary p-4 rounded-sm mb-4">
                         <Typography>
                             A verification code will be sent to the phone number
-                            or email provided. Only U.S. phone numbers are
-                            accepted at this time.
+                            or email provided.
                         </Typography>
                     </div>
                     <Button

@@ -27,7 +27,7 @@ export default async function SelectLocationPage() {
                 </article>
                 <article
                     data-component-name="location-wrapper"
-                    className="flex flex-col gap-4"
+                    className="grid auto-rows-fr gap-4"
                 >
                     <LocationList />
                 </article>

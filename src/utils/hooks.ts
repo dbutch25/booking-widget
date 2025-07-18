@@ -15,13 +15,15 @@ import {
 import { useUserStore } from '@/lib/zustand/stores/user'
 import { sendGTMEvent } from '@next/third-parties/google'
 import { differenceInMilliseconds } from 'date-fns'
-import { useRouter } from 'next/navigation'
-import { useEffect, useTransition } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
+import { useEffect, useRef, useTransition } from 'react'
 import { useShallow } from 'zustand/shallow'
 import { ROUTES, TOKEN_EXP_TIME } from './constant'
 import { logger } from './logger'
 
 export const useRedirect = () => {
+    const pathname = usePathname()
+    const prevPath = useRef(pathname)
     const { updateCurrentStep, setIsNavigating } = useGlobalStore(
         useShallow((state) => ({
             updateCurrentStep: state.updateCurrentStep,
@@ -39,6 +41,17 @@ export const useRedirect = () => {
     useEffect(() => {
         setIsNavigating(isNavigating)
     }, [isNavigating, setIsNavigating])
+
+    /**
+     * Reset flag when path changes (i.e., navigation completes)
+     * This is back up logic as at times useTransition doesn't update flag
+     */
+    useEffect(() => {
+        if (prevPath.current !== pathname) {
+            setIsNavigating(false)
+            prevPath.current = pathname
+        }
+    }, [pathname, setIsNavigating])
 
     const router = useRouter()
 

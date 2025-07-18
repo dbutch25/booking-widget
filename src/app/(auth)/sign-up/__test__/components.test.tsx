@@ -1,7 +1,7 @@
 import { ReactQueryProvider } from '@/lib/react-query/provider'
 import '@testing-library/jest-dom'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import {
     useCreateUser,
     useSendVerificationCode,
@@ -30,6 +30,7 @@ jest.mock('../../../../lib/react-query/mutations/auth', () => ({
 jest.mock('next/navigation', () => ({
     useRouter: jest.fn(),
     useParams: jest.fn(),
+    usePathname: jest.fn(),
 }))
 
 jest.mock('../../../../lib/react-query/queries/business-config.client')
@@ -68,6 +69,7 @@ describe('Sign Up Form Component', () => {
         ;(useRouter as jest.Mock).mockReturnValue({
             push: mockRouterPush,
         })
+        ;(usePathname as jest.Mock).mockReturnValue('/path')
         ;(useSendVerificationCode as jest.Mock).mockReturnValue({
             isEmailVerificationIsPending: false,
             sendVerificationViaEmail,
@@ -114,7 +116,7 @@ describe('Sign Up Form Component', () => {
             target: { value: 'john@example.com' },
         })
         fireEvent.change(screen.getByLabelText('Phone Number'), {
-            target: { value: '222 444 5566' },
+            target: { value: '+15556667788' },
         })
 
         const submitButton = screen.getByText('Continue')
@@ -139,7 +141,7 @@ describe('Sign Up Form Component', () => {
             target: { value: 'john@example.com' },
         })
         fireEvent.change(screen.getByLabelText('Phone Number'), {
-            target: { value: '222 444 5566' },
+            target: { value: '+15556667788' },
         })
 
         const submitButton = screen.getByText('Continue')
@@ -155,7 +157,7 @@ describe('Sign Up Form Component', () => {
                     firstName: 'John',
                     lastName: 'Doe',
                     email: 'john@example.com',
-                    phoneNumber: '2224445566',
+                    phoneNumber: '+15556667788',
                     newsLetter: false,
                 })
             )

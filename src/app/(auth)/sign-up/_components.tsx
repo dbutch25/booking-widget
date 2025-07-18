@@ -23,8 +23,8 @@ import {
     useSendVerificationCode,
 } from '@/lib/react-query/mutations/auth'
 import { cn } from '@/lib/tailwind'
-import { formatPhoneNumber } from '@/utils/helpers'
-import { EMAIL_REGEX, US_PHONE_REGEX } from '@/utils/regex'
+import { addCountryCode } from '@/utils/helpers'
+import { EMAIL_REGEX, PHONE_NUMBER_REGEX } from '@/utils/regex'
 
 const formSchema = z
     .object({
@@ -41,14 +41,16 @@ const formSchema = z
             .regex(EMAIL_REGEX, {
                 message: 'Please enter valid email address',
             }),
-        phoneNumber: z.string().regex(US_PHONE_REGEX, {
+        phoneNumber: z.string().regex(PHONE_NUMBER_REGEX, {
             message: 'Please enter valid phone number',
         }),
         newsLetter: z.boolean(),
     })
     .transform((value) => {
-        if (US_PHONE_REGEX.test(value.phoneNumber)) {
-            value['phoneNumber'] = value.phoneNumber.replace(/\s/g, '')
+        if (PHONE_NUMBER_REGEX.test(value.phoneNumber)) {
+            value['phoneNumber'] = addCountryCode(
+                value.phoneNumber.replace(/\s/g, '')
+            )
         }
         return value
     })
@@ -68,17 +70,9 @@ export const SignUpForm = () => {
             newsLetter: false,
         },
     })
-    const { setValue } = form
     const { errors, isValid } = form.formState
     const onSubmit = (data: SignUpFormType) => {
         createUser(data)
-    }
-
-    const handlePhoneNumberChange = (
-        e: React.ChangeEvent<HTMLInputElement>
-    ) => {
-        const input = formatPhoneNumber(e.target.value)
-        setValue('phoneNumber', input, { shouldValidate: true })
     }
 
     return (
@@ -160,7 +154,6 @@ export const SignUpForm = () => {
                                             errors.phoneNumber?.message
                                         }
                                         {...field}
-                                        onChange={handlePhoneNumberChange}
                                     />
                                 </FormControl>
                             </FormItem>

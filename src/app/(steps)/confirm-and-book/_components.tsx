@@ -611,9 +611,10 @@ export const Payment = () => {
             clientInformation: state.clientInformation,
         }))
     )
-    const { updateToastMessage } = useGlobalStore(
+    const { updateToastMessage, serviceCategory } = useGlobalStore(
         useShallow((state) => ({
             updateToastMessage: state.updateToastMessage,
+            serviceCategory: state.serviceCategory,
         }))
     )
     const [showAllPaymentMethods, setShowAllPaymentMethods] = useState(false)
@@ -667,6 +668,19 @@ export const Payment = () => {
         })
     }
 
+    const getPaymentCopy = () => {
+        switch (serviceCategory) {
+            case CategoryType.GiftCard:
+                return `Your card will be charged immediately upon purchasing a gift card. Saved payment methods can only be deleted by a ${config?.businessName} staff member. Please call or visit a ${config?.businessName} location for assistance. Expired payment methods will automatically be removed.`
+
+            case CategoryType.Package:
+                return `Your card will be charged immediately upon purchasing a package. Saved payment methods can only be deleted by a ${config?.businessName} staff member. Please call or visit a ${config?.businessName} location for assistance. Expired payment methods will automatically be removed.`
+
+            default:
+                return `Your card won’t be charged until after your session is complete. Saved payment methods can only be deleted by a ${config?.businessName} staff member. Please call or visit a ${config?.businessName} location for assistance. Expired payment methods will automatically be removed.`
+        }
+    }
+
     return (
         <div className="px-6">
             <div className="flex items-center justify-between">
@@ -685,13 +699,7 @@ export const Payment = () => {
                 )}
             </div>
             <div className="bg-surface-secondary p-4 rounded-sm my-4">
-                <Typography>
-                    Your card won’t be charged until after your session is
-                    complete. Saved payment methods can only be deleted by a{' '}
-                    {config?.businessName} staff member. Please call or visit a{' '}
-                    {config?.businessName} location for assistance. Expired
-                    payment methods will automatically be removed.
-                </Typography>
+                <Typography>{getPaymentCopy()}</Typography>
             </div>
             {cartId && paymentMethods && (
                 <RadioGroup

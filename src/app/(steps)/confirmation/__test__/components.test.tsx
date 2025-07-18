@@ -22,9 +22,11 @@ jest.mock('react', () => {
 
 jest.mock('../../../../lib/react-query/queries/business-config.client')
 
+// Mock the useRouter hook
 jest.mock('next/navigation', () => ({
     useRouter: jest.fn(),
     useParams: jest.fn(),
+    usePathname: jest.fn(),
 }))
 
 jest.mock('../../../../lib/zustand/stores/global', () => ({

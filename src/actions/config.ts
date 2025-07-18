@@ -11,7 +11,7 @@ export const getConfig = cache(async () => {
         businessSecretKey: process.env.BLVD_API_SECRET ?? '',
         gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? '',
         feature: {
-            locationCollapsible: null,
+            locationCollapsible: 'state',
             filterServices: true,
         },
     }

@@ -96,6 +96,7 @@ export const SecondaryHeader = ({
                 break
 
             default:
+                redirect('select-location')
                 break
         }
     }
@@ -157,7 +158,7 @@ const LocationPinName = () => {
             <PopoverContent
                 align="end"
                 side="bottom"
-                className="bg-surface-inverse flex flex-col gap-2 p-4 text-text-text-inverse items-end border-surface-inverse mt-2"
+                className="bg-surface-inverse flex flex-col gap-2 p-4 text-text-text-inverse items-end border-surface-inverse mt-2 text-right"
                 onInteractOutside={() => setTooltipOpenFlag(false)}
                 onPointerDownOutside={() => setTooltipOpenFlag(false)}
             >
@@ -165,7 +166,9 @@ const LocationPinName = () => {
                 <Typography variant="body" weight="semi-bold">
                     {locationName}
                 </Typography>
-                <Typography variant="body-small">{addressLine}</Typography>
+                <Typography variant="body-small" className="text-right">
+                    {addressLine}
+                </Typography>
                 <Button
                     size="small"
                     variant="link"

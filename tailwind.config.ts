@@ -8,6 +8,9 @@ const config: Config = {
         './src/app/**/*.{js,ts,jsx,tsx,mdx}',
     ],
     theme: {
+        screens: {
+            xs: '480px',
+        },
         extend: {
             fontFamily: {
                 inter: ['Inter'],
