@@ -788,7 +788,7 @@ export const Policies = () => {
     }
 
     return (
-        <div className="p-6 pt-3">
+        <div className="p-6 pt-3 section-padding-bottom">
             <div className="mb-6">
                 <Typography
                     variant={'body'}

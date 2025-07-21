@@ -195,10 +195,12 @@ export const AddNewPaymentMethodForm = () => {
                             )}
                         />
                     </div>
-                    <div className="p-6 left-0 bottom-0 absolute w-full">
-                        <Button type="submit" size={'full'}>
-                            Save
-                        </Button>
+                    <div className="left-0 bottom-0 fixed w-full z-10">
+                        <div className="p-6 max-widget-width">
+                            <Button type="submit" size={'full'}>
+                                Save
+                            </Button>
+                        </div>
                     </div>
                 </form>
             </Form>

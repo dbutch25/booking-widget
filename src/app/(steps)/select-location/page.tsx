@@ -13,7 +13,7 @@ export default async function SelectLocationPage() {
 
     return (
         <HydrationBoundary state={deHydratedState}>
-            <section className="p-6 pb-0 flex-1 overflow-auto">
+            <section className="p-6 section-padding-bottom flex-1 overflow-auto">
                 <article data-component-name="heading-wrapper" className="mb-6">
                     <Typography
                         variant="heading"
