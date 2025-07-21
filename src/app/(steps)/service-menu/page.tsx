@@ -4,7 +4,7 @@ import { ServiceMenu } from './_components'
 
 export default function ServiceMenuPage() {
     return (
-        <section className="h-full overflow-auto">
+        <section className="h-full overflow-auto section-padding-bottom">
             <SecondaryHeader showLocation showUser />
             <section className="px-6">
                 <Typography variant="body" className="text-neutral-80">

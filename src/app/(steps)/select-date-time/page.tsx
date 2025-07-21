@@ -4,7 +4,7 @@ import { DateSelection, StylistSelection, TimeSelection } from './_components'
 
 export default function SelectDateTimePage() {
     return (
-        <section className="flex-1 overflow-auto">
+        <section className="flex-1 overflow-auto section-padding-bottom">
             <SecondaryHeader showLocation={true} stepCount={2} />
             <div className="p-6 pt-4">
                 <Typography

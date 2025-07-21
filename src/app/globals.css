@@ -17,6 +17,10 @@ body {
         @apply cursor-pointer rounded-sm border-2 border-border-secondary bg-white px-4 py-4 outline-none transition-all duration-300;
     }
 
+    .max-widget-width {
+        @apply mx-auto max-w-[522px] bg-white;
+    }
+
     .accordian-trigger .accordian-icon {
         transition: transform 300ms;
     }
@@ -58,4 +62,8 @@ body {
 .spinner svg {
     width: 32px !important;
     height: 32px !important;
+}
+
+.section-padding-bottom {
+    padding-bottom: 110px;
 }

@@ -162,7 +162,7 @@ export const GiftCardCustomization = () => {
                 <Form {...form}>
                     <form
                         onSubmit={form.handleSubmit(onSubmit)}
-                        className="pb-[110px]"
+                        className="section-padding-bottom"
                     >
                         <FormField
                             control={form.control}
@@ -191,7 +191,7 @@ export const GiftCardCustomization = () => {
 
                         {giftCardDesign && (
                             <div className="fixed bottom-0 left-0 w-full">
-                                <div className="grid grid-cols-2 gap-2 max-w-[522px] mx-auto items-center p-6 bg-white">
+                                <div className="grid grid-cols-2 gap-2 max-widget-width items-center p-6">
                                     <div className="flex flex-col gap-1">
                                         <Typography
                                             variant={'subtitle'}

@@ -317,7 +317,7 @@ export const StepContinue = () => {
                         }
                     )}
                 >
-                    <div className="mx-auto max-w-[522px] bg-white px-6 py-6 flex gap-2 items-center justify-between"></div>
+                    <div className="max-widget-width px-6 py-6 flex gap-2 items-center justify-between"></div>
                     <Button
                         size="full"
                         onClick={handleTreatmentYes}
@@ -344,7 +344,7 @@ export const StepContinue = () => {
                         }
                     )}
                 >
-                    <div className="flex gap-4 mx-auto max-w-[522px] bg-white px-6 py-6">
+                    <div className="flex gap-4 max-widget-width px-6 py-6">
                         <div className="flex-1 flex flex-col justify-center ">
                             <Typography variant="subtitle" weight="semi-bold">
                                 {formatPrice(summary?.subtotal || 0)}
@@ -405,7 +405,7 @@ export const StepContinue = () => {
                         }
                     )}
                 >
-                    <div className="mx-auto max-w-[522px] bg-white px-6 py-6">
+                    <div className="max-widget-width px-6 py-6">
                         <Button
                             size="full"
                             disabled={
