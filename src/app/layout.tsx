@@ -6,8 +6,8 @@ import { Layout } from './_components'
 import './globals.css'
 
 export const metadata: Metadata = {
-    title: 'MyoDetox Booking Widget',
-    description: 'MyoDetox Booking Widget',
+    title: 'Myo Book Now',
+    description: 'Myo Book Now',
 }
 
 export default function RootLayout({

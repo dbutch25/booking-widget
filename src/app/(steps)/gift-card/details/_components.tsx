@@ -34,20 +34,20 @@ import { useShallow } from 'zustand/shallow'
 
 const formSchema = z.object({
     fromName: z
-        .string({ required_error: "Please enter sender's name" })
-        .min(2, "Please enter sender's name"),
+        .string({ required_error: 'From name required' })
+        .min(2, 'From name required'),
     recipientName: z
-        .string({ required_error: "Please enter recipient's name" })
-        .min(2, "Please enter recipient's name"),
+        .string({ required_error: "Recipient's name is required" })
+        .min(2, "Recipient's name is required"),
     recipientEmail: z
         .string({
-            message: 'Please enter email address',
+            message: "Recipient's email is required",
         })
         .regex(EMAIL_REGEX, {
-            message: 'Please enter valid email address',
+            message: 'Valid email required',
         }),
     sendDate: z.date({
-        required_error: 'Please select send date',
+        required_error: 'Send date is required',
     }),
 })
 
@@ -112,7 +112,7 @@ export const GiftCardDetails = () => {
     }
 
     return (
-        <div className="relative">
+        <div className="relative section-padding-bottom overflow-auto">
             <SecondaryHeader stepCount={2} />
             <div className="p-6">
                 <Typography
@@ -270,23 +270,24 @@ export const GiftCardDetails = () => {
                                 </FormItem>
                             )}
                         />
-
-                        <div className="grid grid-cols-2 gap-2 items-center absolute bottom-0 left-0 w-full p-6 bg-white">
-                            <div className="flex flex-col gap-1">
-                                <Typography
-                                    variant={'subtitle'}
-                                    weight={'semi-bold'}
-                                >
-                                    {formatPrice(giftCardAmount)}
-                                </Typography>
-                                <Typography
-                                    variant={'body-small'}
-                                    className="text-text-secondary"
-                                >
-                                    Gift Card
-                                </Typography>
+                        <div className="fixed bottom-0 left-0 w-full z-10">
+                            <div className="max-widget-width grid grid-cols-2 gap-2 items-center  p-6">
+                                <div className="flex flex-col gap-1">
+                                    <Typography
+                                        variant={'subtitle'}
+                                        weight={'semi-bold'}
+                                    >
+                                        {formatPrice(giftCardAmount)}
+                                    </Typography>
+                                    <Typography
+                                        variant={'body-small'}
+                                        className="text-text-secondary"
+                                    >
+                                        Gift Card
+                                    </Typography>
+                                </div>
+                                <Button type="submit">Continue</Button>
                             </div>
-                            <Button type="submit">Continue</Button>
                         </div>
                     </form>
                 </Form>

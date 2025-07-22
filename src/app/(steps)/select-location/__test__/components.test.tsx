@@ -118,6 +118,7 @@ describe('LocationList Component', () => {
                         zip: '12345',
                     },
                     phoneNumber: '+19824445563',
+                    tz: 'America/New_York',
                 },
                 {
                     id: '2',
@@ -129,6 +130,7 @@ describe('LocationList Component', () => {
                         zip: '67890',
                     },
                     phoneNumber: '+19824445563',
+                    tz: 'America/New_York',
                 },
             ],
         }
@@ -175,6 +177,7 @@ describe('LocationList Component', () => {
                         zip: '12345',
                     },
                     phoneNumber: '+19824445563',
+                    tz: 'America/New_York',
                 },
                 {
                     id: '2',
@@ -186,6 +189,7 @@ describe('LocationList Component', () => {
                         zip: '67890',
                     },
                     phoneNumber: '+19824445563',
+                    tz: 'America/New_York',
                 },
             ],
         }
@@ -218,7 +222,8 @@ describe('LocationList Component', () => {
                 '1',
                 'Location 1',
                 '123 Main St, City A, State A, 12345',
-                '+19824445563'
+                '+19824445563',
+                'America/New_York'
             )
         })
 

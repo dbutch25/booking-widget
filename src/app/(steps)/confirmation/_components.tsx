@@ -44,11 +44,11 @@ const ConfirmationCopy = {
         copy: 'We look forward to seeing you!',
     },
     [CategoryType.Package]: {
-        title: 'Membership Purchased',
+        title: 'Package Purchased',
         copy: 'Please check your email for additional details.',
     },
     [CategoryType.Product]: {
-        title: 'Membership Purchased',
+        title: 'Product Purchased',
         copy: 'Please check your email for additional details.',
     },
 }
@@ -112,6 +112,7 @@ const AppointmentDateAndTime = () => {
         }))
     )
     const { data: businessLocationData } = useBusinessLocation()
+    const { tz } = useLocationStore()
     const { data: businessConfig } = useBusinessConfig()
 
     if (!selectedTime) {
@@ -126,7 +127,7 @@ const AppointmentDateAndTime = () => {
     )
     const utcStartDate = new TZDate(
         parseISO(selectedTime?.time ?? '').getTime(),
-        businessLocationData?.tz
+        tz ?? businessLocationData?.tz
     )
     const utcEndDate = addMinutes(utcStartDate, duration ?? 0)
     const calendarStartTime = format(utcStartDate, "yyyyMMdd'T'HHmmss")
@@ -271,7 +272,7 @@ const AppointmentDetails = () => {
                             {giftEmailFulfillment?.messageFromSender && (
                                 <div className="flex gap-3 mb-8">
                                     <GiftCardIcon />
-                                    <div className="flex-1">
+                                    <div className="flex-1 max-w-[calc(100%-36px)]">
                                         <Typography
                                             variant={'body'}
                                             weight={'semi-bold'}
@@ -279,7 +280,10 @@ const AppointmentDetails = () => {
                                         >
                                             Personalized Message
                                         </Typography>
-                                        <Typography variant={'body'}>
+                                        <Typography
+                                            variant={'body'}
+                                            className="break-words"
+                                        >
                                             {
                                                 giftEmailFulfillment.messageFromSender
                                             }

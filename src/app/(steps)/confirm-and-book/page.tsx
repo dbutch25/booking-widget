@@ -13,7 +13,7 @@ export default async function ConfirmAndBookPage() {
             <div>
                 <SecondaryHeaderComponent />
             </div>
-            <section className="overflow-auto">
+            <section className="overflow-auto section-padding-bottom">
                 <BookingDetails />
                 <PromoCode />
                 <Authentication />

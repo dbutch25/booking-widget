@@ -1,0 +1,39 @@
+SOFTWARE LICENSE AND USAGE TERMS
+
+This software is licensed, not sold. The following terms and conditions (“Agreement”) govern your use of the software and services (“Service”) provided by Heady LLC (“Service Provider”), and are binding upon Myodetox Inc. (“Customer”), pursuant to the Master Services Agreement and applicable Order Form(s) between the parties.
+
+LICENSE GRANT
+Heady LLC grants Myodetox Inc. a non-exclusive, non-transferable, non-sublicensable, limited license to access and use the Service solely for Customer’s internal business purposes, as defined in the applicable Order Form. All other rights are expressly reserved by Heady LLC.
+
+RESTRICTIONS
+Myodetox Inc. may not:
+- Copy, modify, distribute, or create derivative works based on the Service;
+- Reverse engineer, decompile, or disassemble any portion of the Service;
+- Use the Service to provide services to third parties, including as a service bureau;
+- Use the Service for competitive analysis or benchmarking;
+- Use the Service beyond the scope permitted in the Agreement or applicable laws.
+
+OWNERSHIP AND CONFIDENTIALITY
+All intellectual property rights in the Service and any materials provided by Heady LLC, including proprietary documentation, code, or configurations, remain the sole property of Heady LLC. Any information exchanged under this license is subject to the confidentiality obligations in the governing agreement.
+
+NO SUPPORT OR MAINTENANCE
+Unless otherwise specified in the Order Form, Heady LLC is not obligated to provide technical support, maintenance services, or software updates.
+
+DISCLAIMER OF WARRANTIES
+THE SERVICE IS PROVIDED “AS IS,” WITHOUT WARRANTY OF ANY KIND. HEADY LLC DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+LIMITATION OF LIABILITY
+IN NO EVENT SHALL HEADY LLC’S TOTAL LIABILITY UNDER THIS LICENSE EXCEED THE TOTAL FEES PAID BY CUSTOMER UNDER THE AGREEMENT IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM. HEADY LLC SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, OR SPECIAL DAMAGES.
+
+TERMINATION
+This license will terminate immediately upon the expiration or termination of the Master Services Agreement or the applicable Order Form. Upon termination, Myodetox Inc. must cease all use of the Service and delete or destroy any copies in its possession.
+
+GOVERNING LAW AND DISPUTE RESOLUTION
+This license is governed by the laws of the State of New York. Any disputes shall be resolved in accordance with the arbitration terms set forth in the Master Services Agreement.
+
+CONTACT
+For questions about this license, please contact:  
+**Heady LLC**  
+legal@heady.io
+
+© 2025 Heady LLC. All rights reserved.

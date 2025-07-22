@@ -14,17 +14,19 @@ type LocationStore = {
     locationName?: string
     addressLine?: string
     phoneNumber?: string
+    tz?: string
     setLocation: (
         location: string,
         locationName: string,
         addressLine: string,
-        phoneNumber: string
+        phoneNumber: string,
+        tz: string
     ) => void
     unsetLocation: () => void
 }
 
 export const useLocationStore = create<LocationStore>((set) => ({
-    setLocation: (locationId, locationName, addressLine, phoneNumber) =>
-        set({ locationId, locationName, addressLine, phoneNumber }),
+    setLocation: (locationId, locationName, addressLine, phoneNumber, tz) =>
+        set({ locationId, locationName, addressLine, phoneNumber, tz }),
     unsetLocation: () => set({ locationId: undefined }),
 }))

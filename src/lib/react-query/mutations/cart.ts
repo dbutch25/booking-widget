@@ -18,6 +18,7 @@ import {
     useCartStore,
 } from '@/lib/zustand/stores/cart'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
+import { useLocationStore } from '@/lib/zustand/stores/location'
 import { AnalyticsEventPayload } from '@/lib/zustand/stores/types'
 import { useUserStore } from '@/lib/zustand/stores/user'
 import { BLVD_ERROR, FORMATTED_ERROR } from '@/utils/constant'
@@ -944,6 +945,7 @@ export const useCheckoutCart = () => {
     const sendEvent = useAnalytics()
     const { triggerKlaviyoEvent } = useTriggerKlaviyoEvent()
     const { data: businessLocationData } = useBusinessLocation()
+    const { tz } = useLocationStore()
 
     const { mutate: checkoutCart } = useMutation({
         mutationKey: ['checkout-cart', cartId],
@@ -995,7 +997,7 @@ export const useCheckoutCart = () => {
                             appointment_time: formatDate(
                                 new TZDate(
                                     updatedCart.startTime,
-                                    businessLocationData?.tz
+                                    tz ?? businessLocationData?.tz
                                 ),
                                 'h:mm aa'
                             ),

@@ -16,7 +16,6 @@ import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
 import { formatPrice } from '@/utils/helpers'
-import { TZDate } from '@date-fns/tz'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format } from 'date-fns'
 import Image from 'next/image'
@@ -100,10 +99,7 @@ export const GiftCardCustomization = () => {
             ...(giftEmailFulfillment as CreateCartGiftCardItemEmailFulfillmentInput),
             messageFromSender: values.messageFromSender,
             deliveryDate: format(
-                new TZDate(
-                    giftEmailFulfillment?.deliveryDate,
-                    businessData?.tz
-                ),
+                giftEmailFulfillment?.deliveryDate,
                 'yyyy-MM-dd'
             ),
         }
@@ -190,7 +186,7 @@ export const GiftCardCustomization = () => {
                         />
 
                         {giftCardDesign && (
-                            <div className="fixed bottom-0 left-0 w-full">
+                            <div className="fixed bottom-0 left-0 w-full z-10">
                                 <div className="grid grid-cols-2 gap-2 max-widget-width items-center p-6">
                                     <div className="flex flex-col gap-1">
                                         <Typography
