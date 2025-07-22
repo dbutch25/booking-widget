@@ -35,7 +35,7 @@ export const BLVD_ERROR = {
 export const FORMATTED_ERROR = {
     GENERIC: (brand: string) =>
         `Something went wrong. Please try again or contact ${brand} Customer Support.`,
-    INVALID_AUTH_CODE: 'Auth code is invalid',
+    INVALID_AUTH_CODE: 'Incorrect one-time password',
     INVALID_CART_OFFER: 'Invalid promo code',
     LOGIN_REQUIRED: 'Please login first.',
     INVALID_CARD: 'Please enter valid card details.',

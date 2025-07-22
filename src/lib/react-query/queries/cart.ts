@@ -6,6 +6,7 @@ import {
 } from '@/lib/graphql/types'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { DEFAULT_PROFESSIONAL } from '@/lib/zustand/stores/constant'
+import { useLocationStore } from '@/lib/zustand/stores/location'
 import { TZDate } from '@date-fns/tz'
 import { useQuery } from '@tanstack/react-query'
 import { format as formatDate } from 'date-fns'
@@ -99,6 +100,7 @@ const getCartBookableTimesTransformer = (
 
 export const useGetCartBookableTimes = () => {
     const { data: businessLocationData } = useBusinessLocation()
+    const { tz } = useLocationStore()
     const { cartId, selectedDate, selectedStaff, selectedService } =
         useCartStore(
             useShallow((state) => ({
@@ -135,7 +137,7 @@ export const useGetCartBookableTimes = () => {
         select: (data) =>
             getCartBookableTimesTransformer(
                 data,
-                businessLocationData?.tz ?? ''
+                tz ?? businessLocationData?.tz ?? ''
             ),
     })
 

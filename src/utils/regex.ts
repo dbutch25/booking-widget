@@ -19,3 +19,5 @@ export const US_PHONE_NUMBER_FORMAT = /^(\d{3})(\d{3})(\d{0,4})$/
 export const CARD_EXPIRATION = /^(0[1-9]|1[0-2])\/\d{2}$/
 
 export const TRUNCATED_PHONE_NUMBER = /[-_ ()]/g
+
+export const GIFT_CARD_AMOUNT = /^\$(0|[1-9][0-9]{0,2})(,\d{3})*(\.\d{1,2})?$/

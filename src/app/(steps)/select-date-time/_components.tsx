@@ -28,6 +28,7 @@ import {
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { DEFAULT_PROFESSIONAL } from '@/lib/zustand/stores/constant'
+import { useLocationStore } from '@/lib/zustand/stores/location'
 import { useAnalytics } from '@/utils/hooks'
 import { TZDate } from '@date-fns/tz'
 import {
@@ -254,6 +255,7 @@ const RenderSlot = ({
     label: string
 }) => {
     const { data: businessLocationData } = useBusinessLocation()
+    const { tz } = useLocationStore()
     const { updateSelectedTime, selectedTime, locationName, selectedDate } =
         useCartStore(
             useShallow((state) => ({
@@ -272,7 +274,7 @@ const RenderSlot = ({
             location_name: locationName,
             date_selected: formatDate(selectedDate ?? '', 'EEEE, LLLL do'), // Wednesday, January 29th
             time_selected: formatDate(
-                new TZDate(startTime, businessLocationData?.tz),
+                new TZDate(startTime, tz ?? businessLocationData?.tz),
                 'h:mm aa'
             ),
         })
@@ -303,7 +305,7 @@ const RenderSlot = ({
                         {formatDate(
                             new TZDate(
                                 item.startTime,
-                                businessLocationData?.tz
+                                tz ?? businessLocationData?.tz
                             ),
                             'h:mm aa'
                         )}

@@ -18,6 +18,7 @@ query BusinessLocations($take: Int, $endCursor: String) {
                         zip
                     }
                     phoneNumber
+                    tz
                 }
             }
         }

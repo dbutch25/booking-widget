@@ -132,10 +132,14 @@ export const formatExpirationDate = (input: string): string => {
  * @returns {string} the formated currency string
  */
 export const formatPrice = (value: number) => {
-    return Intl.NumberFormat('en-US', {
+    const price = Intl.NumberFormat('en-US', {
         currency: 'USD',
         style: 'currency',
     }).format(value / 100)
+    if (price === '$NaN') {
+        return '0.00'
+    }
+    return price
 }
 
 /**

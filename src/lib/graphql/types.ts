@@ -2879,6 +2879,7 @@ export type Invoice = Node & {
     number: Scalars['String']['output']
     order?: Maybe<Order>
     publishedAt?: Maybe<Scalars['DateTime']['output']>
+    summary: InvoiceSummary
 }
 
 export type InvoiceCollectPaymentInput = {
@@ -2894,6 +2895,32 @@ export type InvoiceCollectPaymentInput = {
 export type InvoiceCollectPaymentPayload = {
     __typename?: 'InvoiceCollectPaymentPayload'
     invoice: Invoice
+}
+
+export type InvoiceFee = {
+    __typename?: 'InvoiceFee'
+    amount: Scalars['Money']['output']
+    label: Scalars['String']['output']
+}
+
+export enum InvoicePaymentMethod {
+    CreditCard = 'CREDIT_CARD',
+    Other = 'OTHER',
+}
+
+export type InvoiceSummary = {
+    __typename?: 'InvoiceSummary'
+    fees: Array<InvoiceFee>
+    subtotal: Scalars['Money']['output']
+    taxAmount: Scalars['Money']['output']
+    tips: Array<InvoiceTip>
+    total: Scalars['Money']['output']
+}
+
+export type InvoiceTip = {
+    __typename?: 'InvoiceTip'
+    amount: Scalars['Money']['output']
+    label: Scalars['String']['output']
 }
 
 /** Type of item */
@@ -4904,6 +4931,7 @@ export type RootQueryTypeCustomFormTemplateArgs = {
 
 export type RootQueryTypeInvoiceArgs = {
     id: Scalars['ID']['input']
+    paymentMethod?: InputMaybe<InvoicePaymentMethod>
 }
 
 export type RootQueryTypeLocationsArgs = {
@@ -9719,6 +9747,7 @@ export type BusinessLocationsQuery = {
                     id: string
                     name: string
                     phoneNumber?: any | null
+                    tz: any
                     address: {
                         __typename?: 'Address'
                         line1?: string | null
@@ -24180,6 +24209,13 @@ export const BusinessLocationsDocument = {
                                                                         name: {
                                                                             kind: 'Name',
                                                                             value: 'phoneNumber',
+                                                                        },
+                                                                    },
+                                                                    {
+                                                                        kind: 'Field',
+                                                                        name: {
+                                                                            kind: 'Name',
+                                                                            value: 'tz',
                                                                         },
                                                                     },
                                                                 ],

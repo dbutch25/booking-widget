@@ -58,6 +58,7 @@ export const businessLocationTransformer = ({
                         name: edge.node.name,
                         address: edge.node.address,
                         phoneNumber: edge.node.phoneNumber,
+                        tz: edge.node.tz,
                     }
                 }
                 return []

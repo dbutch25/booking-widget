@@ -32,6 +32,7 @@ import { ExtendedCardBrand } from '@/lib/react-query/types'
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
+import { useLocationStore } from '@/lib/zustand/stores/location'
 import { useUserStore } from '@/lib/zustand/stores/user'
 import { FORMATTED_ERROR } from '@/utils/constant'
 import { formatPrice, isValidCardExpiration } from '@/utils/helpers'
@@ -73,6 +74,7 @@ export const BookingDetails = () => {
         useShallow((state) => state.serviceCategory)
     )
     const { data: businessLocationData } = useBusinessLocation()
+    const { tz } = useLocationStore()
     const { selectedDate, selectedTime, offers, summary } = useCartStore(
         useShallow((state) => ({
             selectedDate: state.selectedDate,
@@ -132,7 +134,7 @@ export const BookingDetails = () => {
                                 formatDate(
                                     new TZDate(
                                         selectedTime.time,
-                                        businessLocationData?.tz
+                                        tz ?? businessLocationData?.tz
                                     ),
                                     'h:mm aa'
                                 )}
@@ -240,7 +242,6 @@ const GiftCardDetails = () => {
             giftEmailFulfillment: state.giftEmailFulfillment,
         }))
     )
-    const { data: businessLocationData } = useBusinessLocation()
 
     return (
         <>
@@ -268,10 +269,7 @@ const GiftCardDetails = () => {
                     <Typography variant={'body'}>Send Date</Typography>
                     <Typography variant={'body'} className="text-right flex-1">
                         {format(
-                            new TZDate(
-                                giftEmailFulfillment?.deliveryDate,
-                                businessLocationData?.tz
-                            ),
+                            giftEmailFulfillment?.deliveryDate,
                             'EEEE, LLLL do'
                         )}
                     </Typography>
@@ -286,7 +284,10 @@ const GiftCardDetails = () => {
                             >
                                 Personalized Message
                             </Typography>
-                            <Typography variant={'body'}>
+                            <Typography
+                                variant={'body'}
+                                className="break-words"
+                            >
                                 {giftEmailFulfillment.messageFromSender}
                             </Typography>
                         </div>
@@ -788,7 +789,7 @@ export const Policies = () => {
     }
 
     return (
-        <div className="p-6 pt-3 section-padding-bottom">
+        <div className="p-6 pt-3">
             <div className="mb-6">
                 <Typography
                     variant={'body'}
