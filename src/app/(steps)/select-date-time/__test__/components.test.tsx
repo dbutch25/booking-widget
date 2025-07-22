@@ -112,7 +112,7 @@ describe('Select Date and Time', () => {
 
         render(<TimeSelection />)
         expect(
-            screen.getByText('Please select another date or')
+            screen.getByText('Please select another date')
         ).toBeInTheDocument()
     })
 

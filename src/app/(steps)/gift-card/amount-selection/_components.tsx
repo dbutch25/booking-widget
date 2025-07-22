@@ -10,6 +10,7 @@ import { useAddCartSelectedGiftCardItem } from '@/lib/react-query/mutations/cart
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { formatPrice } from '@/utils/helpers'
+import { GIFT_CARD_AMOUNT } from '@/utils/regex'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ChangeEvent } from 'react'
 import { useForm } from 'react-hook-form'
@@ -83,8 +84,9 @@ export const AmountSelection = () => {
         const max = giftCardItem.giftCardMax
         const min = giftCardItem.giftCardMin
         const value = e.target.value.replace('$', '')
-        const formattedAmount = parseInt(value) * 100
-        setValue('giftAmount', `$${value}`)
+        const formattedAmount = parseFloat(value) * 100
+        const formattedValue = `$${value}`
+        setValue('giftAmount', formattedValue)
         updateGiftCardAmount(formattedAmount)
         if (!value) {
             updateGiftCardAmount(0)
@@ -93,6 +95,10 @@ export const AmountSelection = () => {
         if (formattedAmount > max || formattedAmount < min) {
             setError('giftAmount', {
                 message: `Enter a custom amount between ${formatPrice(min)} and ${formatPrice(max)}.`,
+            })
+        } else if (!GIFT_CARD_AMOUNT.test(formattedValue)) {
+            setError('giftAmount', {
+                message: 'Please enter valid gift card amount',
             })
         } else {
             setError('giftAmount', {
@@ -186,27 +192,29 @@ export const AmountSelection = () => {
                             />
                         )}
                         {!errors.giftAmount?.message && (
-                            <div className="grid grid-cols-2 gap-2 items-center absolute bottom-0 left-0 w-full p-6">
-                                <div className="flex flex-col gap-1">
-                                    <Typography
-                                        variant={'subtitle'}
-                                        weight={'semi-bold'}
+                            <div className="fixed bottom-0 left-0 w-full z-10">
+                                <div className="max-widget-width grid grid-cols-2 gap-2 items-center  p-6">
+                                    <div className="flex flex-col gap-1">
+                                        <Typography
+                                            variant={'subtitle'}
+                                            weight={'semi-bold'}
+                                        >
+                                            {formatPrice(giftCardAmount)}
+                                        </Typography>
+                                        <Typography
+                                            variant={'body-small'}
+                                            className="text-text-secondary"
+                                        >
+                                            Gift Card
+                                        </Typography>
+                                    </div>
+                                    <Button
+                                        type="submit"
+                                        disabled={!giftCardAmount}
                                     >
-                                        {formatPrice(giftCardAmount)}
-                                    </Typography>
-                                    <Typography
-                                        variant={'body-small'}
-                                        className="text-text-secondary"
-                                    >
-                                        Gift Card
-                                    </Typography>
+                                        Continue
+                                    </Button>
                                 </div>
-                                <Button
-                                    type="submit"
-                                    disabled={!giftCardAmount}
-                                >
-                                    Continue
-                                </Button>
                             </div>
                         )}
                     </form>

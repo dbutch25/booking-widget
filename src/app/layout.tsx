@@ -6,8 +6,8 @@ import { Layout } from './_components'
 import './globals.css'
 
 export const metadata: Metadata = {
-    title: 'MyoDetox Booking Widget',
-    description: 'MyoDetox Booking Widget',
+    title: 'Myo Book Now',
+    description: 'Myo Book Now',
 }
 
 export default function RootLayout({
@@ -20,7 +20,7 @@ export default function RootLayout({
             <body className={`antialiased font-inter`}>
                 <ReactQueryProvider>
                     <div className="min-h-[100vh] bg-neutral-50">
-                        <div className="mx-auto max-w-[522px] h-[100vh] bg-white overflow-hidden">
+                        <div className="max-widget-width h-[100vh] overflow-hidden">
                             <Layout>{children}</Layout>
                         </div>
                     </div>

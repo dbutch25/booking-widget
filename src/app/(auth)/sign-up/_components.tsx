@@ -22,10 +22,9 @@ import {
     useCreateUser,
     useSendVerificationCode,
 } from '@/lib/react-query/mutations/auth'
-import { useBusinessConfig } from '@/lib/react-query/queries/business-config.client'
 import { cn } from '@/lib/tailwind'
-import { formatPhoneNumber } from '@/utils/helpers'
-import { EMAIL_REGEX, US_PHONE_REGEX } from '@/utils/regex'
+import { addCountryCode } from '@/utils/helpers'
+import { EMAIL_REGEX, PHONE_NUMBER_REGEX } from '@/utils/regex'
 
 const formSchema = z
     .object({
@@ -42,14 +41,16 @@ const formSchema = z
             .regex(EMAIL_REGEX, {
                 message: 'Please enter valid email address',
             }),
-        phoneNumber: z.string().regex(US_PHONE_REGEX, {
+        phoneNumber: z.string().regex(PHONE_NUMBER_REGEX, {
             message: 'Please enter valid phone number',
         }),
         newsLetter: z.boolean(),
     })
     .transform((value) => {
-        if (US_PHONE_REGEX.test(value.phoneNumber)) {
-            value['phoneNumber'] = value.phoneNumber.replace(/\s/g, '')
+        if (PHONE_NUMBER_REGEX.test(value.phoneNumber)) {
+            value['phoneNumber'] = addCountryCode(
+                value.phoneNumber.replace(/\s/g, '')
+            )
         }
         return value
     })
@@ -57,7 +58,6 @@ const formSchema = z
 export type SignUpFormType = z.infer<typeof formSchema>
 
 export const SignUpForm = () => {
-    const { data: config } = useBusinessConfig()
     const { createUser, isCreateUserPending } = useCreateUser()
     const { isEmailVerificationIsPending } = useSendVerificationCode()
     const form = useForm<SignUpFormType>({
@@ -70,17 +70,9 @@ export const SignUpForm = () => {
             newsLetter: false,
         },
     })
-    const { setValue } = form
     const { errors, isValid } = form.formState
     const onSubmit = (data: SignUpFormType) => {
         createUser(data)
-    }
-
-    const handlePhoneNumberChange = (
-        e: React.ChangeEvent<HTMLInputElement>
-    ) => {
-        const input = formatPhoneNumber(e.target.value)
-        setValue('phoneNumber', input, { shouldValidate: true })
     }
 
     return (
@@ -162,7 +154,6 @@ export const SignUpForm = () => {
                                             errors.phoneNumber?.message
                                         }
                                         {...field}
-                                        onChange={handlePhoneNumberChange}
                                     />
                                 </FormControl>
                             </FormItem>
@@ -183,11 +174,11 @@ export const SignUpForm = () => {
                                     </FormControl>
                                     <FormLabel className="!mt-0">
                                         <Typography>
-                                            By sharing your email address you’re
-                                            signing up to receive news and
-                                            special offers from [
-                                            {config?.businessName}]. You can
-                                            unsubscribe at any time.
+                                            By entering your email and phone
+                                            number, you’re joining the Myo
+                                            community. We’ll occasionally send
+                                            you updates, insights, and special
+                                            offers. Unsubscribe anytime.
                                         </Typography>
                                     </FormLabel>
                                 </FormItem>

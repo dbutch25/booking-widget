@@ -55,11 +55,11 @@ export const Header = () => {
         <header className="p-6 border-b border-border-secondary flex items-center justify-between">
             {config?.gtmId && <GoogleTagManager gtmId={config.gtmId} />}
             <Image
-                src="/assets/images/demo-logo.png"
+                src="/assets/images/logo.png"
                 alt="Logo"
-                width={172}
-                height={40}
-                className="w-auto h-10"
+                width={123}
+                height={34}
+                className="w-auto h-[34px]"
                 priority
             />
             {clientInformation?.client.email && (

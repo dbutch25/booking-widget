@@ -18,16 +18,20 @@ import {
     useCartStore,
 } from '@/lib/zustand/stores/cart'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
+import { useLocationStore } from '@/lib/zustand/stores/location'
 import { AnalyticsEventPayload } from '@/lib/zustand/stores/types'
 import { useUserStore } from '@/lib/zustand/stores/user'
 import { BLVD_ERROR, FORMATTED_ERROR } from '@/utils/constant'
 import { formatErrorMessage, formatPrice } from '@/utils/helpers'
 import { useAnalytics, useRedirect } from '@/utils/hooks'
 import { logger } from '@/utils/logger'
+import { TZDate } from '@date-fns/tz'
 import { useMutation } from '@tanstack/react-query'
+import { format as formatDate } from 'date-fns'
 import { useState } from 'react'
 import { useShallow } from 'zustand/shallow'
 import { useBusinessConfig } from '../queries/business-config.client'
+import { useBusinessLocation } from '../queries/business-location.client'
 import { getCartAction } from '../queries/cart.server'
 import { RedirectFromConfirmationInput } from '../types'
 import {
@@ -51,6 +55,7 @@ import {
     updateCartSelectedGiftCardItemAction,
     updateSelectedBookableItemAction,
 } from './cart.server'
+import { useTriggerKlaviyoEvent } from './klaviyo'
 
 export const useCreateCart = () => {
     const redirect = useRedirect()
@@ -428,19 +433,24 @@ export const useRemoveSelectedBookableItem = () => {
 export const useReserveCartBookableItems = () => {
     const redirect = useRedirect()
     const { data: config } = useBusinessConfig()
-    const { cartId, selectedTime, updateCart } = useCartStore(
-        useShallow((state) => ({
-            cartId: state.cartId,
-            selectedTime: state.selectedTime,
-            updateCart: state.updateCart,
-        }))
-    )
+    const { cartId, selectedTime, updateCart, location, selectedService } =
+        useCartStore(
+            useShallow((state) => ({
+                cartId: state.cartId,
+                selectedTime: state.selectedTime,
+                updateCart: state.updateCart,
+                location: state.cart?.location,
+                selectedService: state.cart?.selectedItems,
+            }))
+        )
     const { updateToastMessage, currentStep } = useGlobalStore(
         useShallow((state) => ({
             updateToastMessage: state.updateToastMessage,
             currentStep: state.currentStep,
         }))
     )
+    const { triggerKlaviyoEvent } = useTriggerKlaviyoEvent()
+
     const { mutate: reserveCartBookableItems } = useMutation({
         mutationKey: ['reserve-cart-bookable-item', { cartId, selectedTime }],
         mutationFn: () => {
@@ -480,6 +490,22 @@ export const useReserveCartBookableItems = () => {
                 if (currentStep === 'confirm-and-book') {
                     return
                 }
+                // Analytics starts
+                if (
+                    selectedTime?.time &&
+                    selectedService &&
+                    selectedService?.length > 0
+                ) {
+                    triggerKlaviyoEvent({
+                        event: 'Confirm Screen Viewed',
+                        properties: {
+                            location_selected: location?.name,
+                            treatment_selected: selectedService[0].item.name,
+                        },
+                    })
+                }
+                // Analytics ends
+
                 redirect('confirm-and-book')
             }
         },
@@ -908,14 +934,18 @@ export const useCheckoutCart = () => {
             serviceCategory: state.serviceCategory,
         }))
     )
-    const { cartId, locationName, giftCardAmount } = useCartStore(
+    const { cartId, locationName, giftCardAmount, location } = useCartStore(
         useShallow((state) => ({
             cartId: state.cartId,
             locationName: state.cart?.location?.name,
             giftCardAmount: state.giftCardAmount,
+            location: state.cart?.location,
         }))
     )
     const sendEvent = useAnalytics()
+    const { triggerKlaviyoEvent } = useTriggerKlaviyoEvent()
+    const { data: businessLocationData } = useBusinessLocation()
+    const { tz } = useLocationStore()
 
     const { mutate: checkoutCart } = useMutation({
         mutationKey: ['checkout-cart', cartId],
@@ -953,6 +983,27 @@ export const useCheckoutCart = () => {
                     payload.appointment_date_and_time = updatedCart.startTime
                     payload.amount = formatPrice(updatedCart.summary.total)
                     sendEvent('appointment_booked', payload)
+                    // Klaviyo event starts
+                    triggerKlaviyoEvent({
+                        event: 'Booking Completed',
+                        properties: {
+                            location_selected: location?.name,
+                            treatment_selected:
+                                updatedCart.selectedItems[0].item.name,
+                            appointment_date: formatDate(
+                                updatedCart.startTime,
+                                'EEEE, LLLL do'
+                            ), // Wednesday, January 29th
+                            appointment_time: formatDate(
+                                new TZDate(
+                                    updatedCart.startTime,
+                                    tz ?? businessLocationData?.tz
+                                ),
+                                'h:mm aa'
+                            ),
+                        },
+                    })
+                    // Klaviyo event ends
                 }
                 if (serviceCategory === CategoryType.MembershipPlan) {
                     payload.membership_selected = purchasedItem.item.name

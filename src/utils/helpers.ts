@@ -3,7 +3,11 @@ import { ServerActionResponse } from '@/lib/react-query/types'
 import { OperationResult } from '@urql/core'
 import sanitizeHtml from 'sanitize-html'
 import { BLVD_ERROR, FORMATTED_ERROR } from './constant'
-import { CONVERT_TO_NUMERIC, US_PHONE_NUMBER_FORMAT } from './regex'
+import {
+    CONVERT_TO_NUMERIC,
+    TRUNCATED_PHONE_NUMBER,
+    US_PHONE_NUMBER_FORMAT,
+} from './regex'
 
 export const formatPhoneNumber = (
     data: string,
@@ -128,10 +132,14 @@ export const formatExpirationDate = (input: string): string => {
  * @returns {string} the formated currency string
  */
 export const formatPrice = (value: number) => {
-    return Intl.NumberFormat('en-US', {
+    const price = Intl.NumberFormat('en-US', {
         currency: 'USD',
         style: 'currency',
     }).format(value / 100)
+    if (price === '$NaN') {
+        return '0.00'
+    }
+    return price
 }
 
 /**
@@ -220,4 +228,15 @@ export const convertToHoursMinutes = (number: number) => {
         return `${minutes} mins`
     }
     return `${hours} hour and ${minutes} mins`
+}
+
+export const addCountryCode = (mobileNumber: string) => {
+    let mobilePhone: string | undefined
+    if (mobileNumber?.length && mobileNumber.length > 0) {
+        mobilePhone = mobileNumber.startsWith('+')
+            ? mobileNumber
+            : `+1${mobileNumber}`
+    }
+
+    return mobilePhone?.replace(TRUNCATED_PHONE_NUMBER, '') ?? 'NA'
 }

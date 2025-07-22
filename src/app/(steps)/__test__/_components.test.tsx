@@ -20,6 +20,7 @@ jest.mock('react', () => {
 jest.mock('next/navigation', () => ({
     useRouter: jest.fn(),
     useParams: jest.fn(),
+    usePathname: jest.fn(),
 }))
 
 jest.mock('../../../lib/zustand/stores/global', () => ({

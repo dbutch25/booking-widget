@@ -97,6 +97,7 @@ export const LocationList = () => {
                     name={loc.name}
                     address={loc.address}
                     phoneNumber={loc.phoneNumber}
+                    tz={loc.tz}
                 />
             ))}
         </>
@@ -123,6 +124,7 @@ const RegionContainer = ({
                         name={loc.name}
                         address={loc.address}
                         phoneNumber={loc.phoneNumber}
+                        tz={loc.tz}
                     />
                 ))}
             </AccordionContent>
@@ -135,11 +137,13 @@ const LocationItem = ({
     name,
     address,
     phoneNumber,
+    tz,
 }: {
     id: string
     name: string
     address: BusinessLocationData['address']
     phoneNumber: string
+    tz: string
 }) => {
     const sendEvent = useAnalytics()
     const { line1, line2, province, city, state, zip } = address
@@ -159,7 +163,7 @@ const LocationItem = ({
         if (locationId === id) {
             unsetLocation()
         } else {
-            setLocation(id, name, addressLine, phoneNumber)
+            setLocation(id, name, addressLine, phoneNumber, tz)
             /** Analytics Starts */
             sendEvent('location_selected', {
                 location_name: name,

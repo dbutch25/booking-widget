@@ -15,6 +15,7 @@ import {
     useCreateCart,
     useReserveCartBookableItems,
 } from '@/lib/react-query/mutations/cart'
+import { useTriggerKlaviyoEvent } from '@/lib/react-query/mutations/klaviyo'
 
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
@@ -95,6 +96,7 @@ export const StepContinue = () => {
         redirect('treatment-info-change-date')
     }
     const updateCartClientInformation = useUpdateCartClientInformation()
+    const { triggerKlaviyoEvent } = useTriggerKlaviyoEvent()
 
     const getLabel = useMemo(() => {
         if (currentStep === 'treatment-info-change-date') {
@@ -208,6 +210,12 @@ export const StepContinue = () => {
         }
         if (serviceCategory === CategoryType.Service) {
             sendEvent('service_menu_viewed', payload)
+            triggerKlaviyoEvent({
+                event: 'Booking Started',
+                properties: {
+                    location_selected: location?.name,
+                },
+            })
         }
         if (
             serviceCategory === CategoryType.MembershipPlan ||
@@ -221,6 +229,12 @@ export const StepContinue = () => {
         if (serviceCategory === CategoryType.GiftCard) {
             /** Analytics Starts */
             sendEvent('gift_card_selected', payload)
+            triggerKlaviyoEvent({
+                event: 'Gift Card Selected',
+                properties: {
+                    location_selected: location?.name,
+                },
+            })
             /** Analytics Ends */
             const giftCardItem = availableItems.find(
                 (item) => item.categoryType === CategoryType.GiftCard
@@ -297,12 +311,13 @@ export const StepContinue = () => {
             return (
                 <article
                     className={cn(
-                        'h-0 p-0 overflow-hidden flex gap-2 items-center justify-between',
+                        'w-full fixed bottom-[-150px] left-0 transition-all origin-bottom overflow-hidden',
                         {
-                            'p-6 h-full ': !shouldBeDisabled,
+                            'bottom-0': !shouldBeDisabled,
                         }
                     )}
                 >
+                    <div className="max-widget-width px-6 py-6 flex gap-2 items-center justify-between"></div>
                     <Button
                         size="full"
                         onClick={handleTreatmentYes}
@@ -323,53 +338,55 @@ export const StepContinue = () => {
             return (
                 <article
                     className={cn(
-                        'h-0 px-6 py-0 transition-all origin-bottom overflow-hidden flex gap-4',
+                        'w-full fixed bottom-[-150px] left-0 transition-all origin-bottom overflow-hidden',
                         {
-                            'py-6 h-full ': !shouldBeDisabled,
+                            'bottom-0': !shouldBeDisabled,
                         }
                     )}
                 >
-                    <div className="flex-1 flex flex-col justify-center">
-                        <Typography variant="subtitle" weight="semi-bold">
-                            {formatPrice(summary?.subtotal || 0)}
-                        </Typography>
-                        <Typography
-                            variant="body-small"
-                            className="text-neutral-80"
+                    <div className="flex gap-4 max-widget-width px-6 py-6">
+                        <div className="flex-1 flex flex-col justify-center ">
+                            <Typography variant="subtitle" weight="semi-bold">
+                                {formatPrice(summary?.subtotal || 0)}
+                            </Typography>
+                            <Typography
+                                variant="body-small"
+                                className="text-neutral-80"
+                            >
+                                {serviceCategory === CategoryType.Service && (
+                                    <>
+                                        <span>1 service</span>
+                                        {selectedItems &&
+                                            selectedItems.length > 1 && (
+                                                <span>
+                                                    {' '}
+                                                    • {selectedItems.length -
+                                                        1}{' '}
+                                                    add-ons
+                                                </span>
+                                            )}
+                                    </>
+                                )}
+                                {serviceCategory ===
+                                    CategoryType.MembershipPlan && (
+                                    <span>Membership</span>
+                                )}
+                                {serviceCategory === CategoryType.Package && (
+                                    <span>Package</span>
+                                )}
+                            </Typography>
+                        </div>
+                        <Button
+                            className="flex-1"
+                            size="full"
+                            disabled={
+                                shouldBeDisabled || pendingMutation.length > 0
+                            }
+                            onClick={handleContinue}
                         >
-                            {serviceCategory === CategoryType.Service && (
-                                <>
-                                    <span>1 service</span>
-                                    {selectedItems &&
-                                        selectedItems.length > 1 && (
-                                            <span>
-                                                {' '}
-                                                • {selectedItems.length -
-                                                    1}{' '}
-                                                add-ons
-                                            </span>
-                                        )}
-                                </>
-                            )}
-                            {serviceCategory ===
-                                CategoryType.MembershipPlan && (
-                                <span>Membership</span>
-                            )}
-                            {serviceCategory === CategoryType.Package && (
-                                <span>Package</span>
-                            )}
-                        </Typography>
+                            {getLabel}
+                        </Button>
                     </div>
-                    <Button
-                        className="flex-1"
-                        size="full"
-                        disabled={
-                            shouldBeDisabled || pendingMutation.length > 0
-                        }
-                        onClick={handleContinue}
-                    >
-                        {getLabel}
-                    </Button>
                 </article>
             )
         case 'add-new-payment-method':
@@ -382,21 +399,25 @@ export const StepContinue = () => {
             return (
                 <article
                     className={cn(
-                        'h-0 px-6 py-0 transition-all origin-bottom overflow-hidden',
+                        'w-full fixed bottom-[-150px] left-0 transition-all origin-bottom overflow-hidden',
                         {
-                            'py-6 h-full ': !shouldBeDisabled,
+                            'bottom-0': !shouldBeDisabled,
                         }
                     )}
                 >
-                    <Button
-                        size="full"
-                        disabled={
-                            shouldBeDisabled || pendingMutation.length > 0
-                        }
-                        onClick={handleContinue}
-                    >
-                        {pendingMutation.length > 0 ? 'Loading...' : getLabel}
-                    </Button>
+                    <div className="max-widget-width px-6 py-6">
+                        <Button
+                            size="full"
+                            disabled={
+                                shouldBeDisabled || pendingMutation.length > 0
+                            }
+                            onClick={handleContinue}
+                        >
+                            {pendingMutation.length > 0
+                                ? 'Loading...'
+                                : getLabel}
+                        </Button>
+                    </div>
                 </article>
             )
     }

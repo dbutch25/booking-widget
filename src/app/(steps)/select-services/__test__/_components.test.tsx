@@ -45,6 +45,12 @@ jest.mock(
     })
 )
 
+jest.mock('next/navigation', () => ({
+    useRouter: jest.fn(),
+    useParams: jest.fn(),
+    usePathname: jest.fn(),
+}))
+
 jest.mock('../../../../lib/react-query/queries/business-config.client')
 
 const mockedBusinessConfig = jest.mocked(useBusinessConfig)
@@ -57,6 +63,7 @@ describe('CategoryTypeSwitch', () => {
     it('renders ServiceList when categoryType is Service', () => {
         ;(useGlobalStore as unknown as jest.Mock).mockReturnValue({
             categoryType: CategoryType.Service,
+            setIsNavigating: () => {},
         })
 
         render(
@@ -71,6 +78,7 @@ describe('CategoryTypeSwitch', () => {
     it('renders MembershipList with Membership heading when categoryType is MembershipPlan', () => {
         ;(useGlobalStore as unknown as jest.Mock).mockReturnValue({
             categoryType: CategoryType.MembershipPlan,
+            setIsNavigating: () => {},
         })
 
         render(
@@ -85,6 +93,7 @@ describe('CategoryTypeSwitch', () => {
     it('renders MembershipList with Package heading when categoryType is Package', () => {
         ;(useGlobalStore as unknown as jest.Mock).mockReturnValue({
             categoryType: CategoryType.Package,
+            setIsNavigating: () => {},
         })
 
         render(
@@ -94,20 +103,6 @@ describe('CategoryTypeSwitch', () => {
         )
 
         expect(screen.getByText('Buy a Package')).toBeInTheDocument()
-    })
-
-    it('renders fallback message for unrecognized category type', () => {
-        ;(useGlobalStore as unknown as jest.Mock).mockReturnValue({
-            categoryType: 'UNKNOWN',
-        })
-
-        render(
-            <ReactQueryProvider>
-                <CategoryTypeSwitch />
-            </ReactQueryProvider>
-        )
-
-        expect(screen.getByText('Not Implemented')).toBeInTheDocument()
     })
 })
 

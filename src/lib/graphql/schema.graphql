@@ -2706,6 +2706,7 @@ type Invoice implements Node {
   number: String!
   order: Order
   publishedAt: DateTime
+  summary: InvoiceSummary!
 }
 
 input InvoiceCollectPaymentInput {
@@ -2720,6 +2721,29 @@ input InvoiceCollectPaymentInput {
 
 type InvoiceCollectPaymentPayload {
   invoice: Invoice!
+}
+
+type InvoiceFee {
+  amount: Money!
+  label: String!
+}
+
+enum InvoicePaymentMethod {
+  CREDIT_CARD
+  OTHER
+}
+
+type InvoiceSummary {
+  fees: [InvoiceFee!]!
+  subtotal: Money!
+  taxAmount: Money!
+  tips: [InvoiceTip!]!
+  total: Money!
+}
+
+type InvoiceTip {
+  amount: Money!
+  label: String!
 }
 
 """Type of item"""
@@ -4488,7 +4512,7 @@ type RootQueryType {
   customForm(id: ID!): CustomForm!
   customFormTemplate(id: ID!): CustomFormTemplate
   """DO NOT USE - Get an invoice by ID"""
-  invoice(id: ID!): Invoice
+  invoice(id: ID!, paymentMethod: InvoicePaymentMethod): Invoice
   """List locations for the business"""
   locations(after: String, before: String, first: Int, last: Int): LocationConnection
   """Get a membership by ID"""

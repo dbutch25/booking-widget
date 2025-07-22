@@ -32,6 +32,7 @@ import { ExtendedCardBrand } from '@/lib/react-query/types'
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
+import { useLocationStore } from '@/lib/zustand/stores/location'
 import { useUserStore } from '@/lib/zustand/stores/user'
 import { FORMATTED_ERROR } from '@/utils/constant'
 import { formatPrice, isValidCardExpiration } from '@/utils/helpers'
@@ -73,6 +74,7 @@ export const BookingDetails = () => {
         useShallow((state) => state.serviceCategory)
     )
     const { data: businessLocationData } = useBusinessLocation()
+    const { tz } = useLocationStore()
     const { selectedDate, selectedTime, offers, summary } = useCartStore(
         useShallow((state) => ({
             selectedDate: state.selectedDate,
@@ -132,7 +134,7 @@ export const BookingDetails = () => {
                                 formatDate(
                                     new TZDate(
                                         selectedTime.time,
-                                        businessLocationData?.tz
+                                        tz ?? businessLocationData?.tz
                                     ),
                                     'h:mm aa'
                                 )}
@@ -240,7 +242,6 @@ const GiftCardDetails = () => {
             giftEmailFulfillment: state.giftEmailFulfillment,
         }))
     )
-    const { data: businessLocationData } = useBusinessLocation()
 
     return (
         <>
@@ -268,10 +269,7 @@ const GiftCardDetails = () => {
                     <Typography variant={'body'}>Send Date</Typography>
                     <Typography variant={'body'} className="text-right flex-1">
                         {format(
-                            new TZDate(
-                                giftEmailFulfillment?.deliveryDate,
-                                businessLocationData?.tz
-                            ),
+                            giftEmailFulfillment?.deliveryDate,
                             'EEEE, LLLL do'
                         )}
                     </Typography>
@@ -286,7 +284,10 @@ const GiftCardDetails = () => {
                             >
                                 Personalized Message
                             </Typography>
-                            <Typography variant={'body'}>
+                            <Typography
+                                variant={'body'}
+                                className="break-words"
+                            >
                                 {giftEmailFulfillment.messageFromSender}
                             </Typography>
                         </div>
@@ -611,9 +612,10 @@ export const Payment = () => {
             clientInformation: state.clientInformation,
         }))
     )
-    const { updateToastMessage } = useGlobalStore(
+    const { updateToastMessage, serviceCategory } = useGlobalStore(
         useShallow((state) => ({
             updateToastMessage: state.updateToastMessage,
+            serviceCategory: state.serviceCategory,
         }))
     )
     const [showAllPaymentMethods, setShowAllPaymentMethods] = useState(false)
@@ -667,6 +669,19 @@ export const Payment = () => {
         })
     }
 
+    const getPaymentCopy = () => {
+        switch (serviceCategory) {
+            case CategoryType.GiftCard:
+                return `Your card will be charged immediately upon purchasing a gift card. Saved payment methods can only be deleted by a ${config?.businessName} staff member. Please call or visit a ${config?.businessName} location for assistance. Expired payment methods will automatically be removed.`
+
+            case CategoryType.Package:
+                return `Your card will be charged immediately upon purchasing a package. Saved payment methods can only be deleted by a ${config?.businessName} staff member. Please call or visit a ${config?.businessName} location for assistance. Expired payment methods will automatically be removed.`
+
+            default:
+                return `Your card won’t be charged until after your session is complete. Saved payment methods can only be deleted by a ${config?.businessName} staff member. Please call or visit a ${config?.businessName} location for assistance. Expired payment methods will automatically be removed.`
+        }
+    }
+
     return (
         <div className="px-6">
             <div className="flex items-center justify-between">
@@ -685,13 +700,7 @@ export const Payment = () => {
                 )}
             </div>
             <div className="bg-surface-secondary p-4 rounded-sm my-4">
-                <Typography>
-                    Your card won’t be charged until after your session is
-                    complete. Saved payment methods can only be deleted by a{' '}
-                    {config?.businessName} staff member. Please call or visit a{' '}
-                    {config?.businessName} location for assistance. Expired
-                    payment methods will automatically be removed.
-                </Typography>
+                <Typography>{getPaymentCopy()}</Typography>
             </div>
             {cartId && paymentMethods && (
                 <RadioGroup

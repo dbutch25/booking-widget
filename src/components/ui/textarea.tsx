@@ -27,14 +27,16 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
                     {...props}
                 />
                 {label && (
-                    <Typography
-                        variant={'body'}
-                        weight={'semi-bold'}
-                        asElement="label"
-                        className="transition-all top-[17px] left-[17px] absolute  duration-300 transform -translate-y-3 scale-75 z-10 origin-[0] start-[17px] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 text-neutral-80"
-                    >
-                        {label}
-                    </Typography>
+                    <div className="w-[calc(100%-4px)] bg-white min-h-6 absolute top-[1px] left-[2px]">
+                        <Typography
+                            variant={'body'}
+                            weight={'semi-bold'}
+                            asElement="span"
+                            className="transition-all top-[17px] left-[17px] absolute  duration-300 transform -translate-y-3 scale-75 z-10 origin-[0] start-[17px] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 text-neutral-80"
+                        >
+                            {label}
+                        </Typography>
+                    </div>
                 )}
                 {!!errorMessage && (
                     <Typography

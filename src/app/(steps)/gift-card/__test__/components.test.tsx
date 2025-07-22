@@ -25,6 +25,7 @@ jest.mock('../../../../lib/react-query/queries/business-config.client')
 jest.mock('next/navigation', () => ({
     useRouter: jest.fn(),
     useParams: jest.fn(),
+    usePathname: jest.fn(),
 }))
 
 jest.mock('../../../../lib/zustand/stores/cart', () => ({
@@ -100,20 +101,5 @@ describe('Gift card design component', () => {
 
         // Custom amount input
         expect(screen.getByLabelText('Custom Amount')).toBeInTheDocument()
-    })
-
-    it('shows "Coming Soon" if no gift card item exists', () => {
-        ;(useCartStore as unknown as jest.Mock).mockImplementation((selector) =>
-            selector({
-                giftCardAmount: 0,
-                updateGiftCardAmount: jest.fn(),
-                availableItems: [],
-                cartId: 'cart-1',
-            })
-        )
-
-        render(<AmountSelection />)
-
-        expect(screen.getByText('Coming Soon')).toBeInTheDocument()
     })
 })

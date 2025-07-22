@@ -6,6 +6,8 @@ import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
 import { CATEGORY_TYPE_LABELS } from '@/utils/constant'
+import { useRedirect } from '@/utils/hooks'
+import { useEffect } from 'react'
 import { useShallow } from 'zustand/shallow'
 
 export const ServiceMenuItem = ({
@@ -44,12 +46,29 @@ export const ServiceMenuItem = ({
 }
 
 export const ServiceMenu = () => {
+    const redirect = useRedirect()
+    const { currentStep } = useGlobalStore(
+        useShallow((state) => ({
+            currentStep: state.currentStep,
+        }))
+    )
     const { availableCategories, features } = useCartStore(
         useShallow((state) => ({
             availableCategories: state.availableCategories,
             features: state.cart?.features,
         }))
     )
+
+    useEffect(() => {
+        if (
+            currentStep !== 'confirmation' &&
+            currentStep !== 'service-menu' &&
+            currentStep !== 'verification-code' &&
+            availableCategories.length === 0
+        ) {
+            redirect('select-location')
+        }
+    }, [currentStep, availableCategories])
 
     return (
         <div className="flex flex-col gap-4 mt-6 overflow-hidden">

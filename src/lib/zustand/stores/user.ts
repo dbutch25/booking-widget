@@ -12,6 +12,8 @@ type UserStore = {
     updateClientInformation: (user: AuthenticatedClient) => void
     setToken: (token: string) => void
     logoutUser: () => void
+    loggedInUserValue: string
+    setLoggedInUserValue: (loggedInUserValue: string) => void
 }
 
 const calculateTokenExp = () => addMilliseconds(new Date(), TOKEN_EXP_TIME)
@@ -40,6 +42,9 @@ export const useUserStore = create<UserStore>()(
                 })),
             logoutUser: () =>
                 set({ clientInformation: null, tokenExp: undefined }),
+            loggedInUserValue: '',
+            setLoggedInUserValue: (loggedInUserValue) =>
+                set({ loggedInUserValue }),
         }),
         {
             name: 'user-store',
