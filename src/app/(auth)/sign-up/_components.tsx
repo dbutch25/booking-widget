@@ -70,9 +70,23 @@ export const SignUpForm = () => {
             newsLetter: false,
         },
     })
+    const { setValue } = form
     const { errors, isValid } = form.formState
     const onSubmit = (data: SignUpFormType) => {
         createUser(data)
+    }
+
+    /**
+     *
+     * This is custom handleChange to prevent user from adding space, -, (,)
+     */
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const input = e.target.value
+            .replace(' ', '')
+            .replace('-', '')
+            .replace('(', '')
+            .replace(')', '')
+        setValue('phoneNumber', input, { shouldValidate: true })
     }
 
     return (
@@ -154,6 +168,7 @@ export const SignUpForm = () => {
                                             errors.phoneNumber?.message
                                         }
                                         {...field}
+                                        onChange={handleChange}
                                     />
                                 </FormControl>
                             </FormItem>
