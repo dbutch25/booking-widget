@@ -799,9 +799,8 @@ export const Policies = () => {
                     Cancellation Policy
                 </Typography>
                 <Typography>
-                    Please note: Your appointment is within 24 hours.
-                    Cancellations with less than 24 hours notice & no-shows
-                    result in a charge of 100% of your session total.
+                    Please note: Cancellations with less than 24 hours notice &
+                    no-shows result in a charge of 100% of your session total.
                 </Typography>
             </div>
             <div>

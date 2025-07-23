@@ -10,7 +10,7 @@ import { useSendVerificationCode } from '@/lib/react-query/mutations/auth'
 import { cn } from '@/lib/tailwind'
 import { useUserStore } from '@/lib/zustand/stores/user'
 import { addCountryCode } from '@/utils/helpers'
-import { EMAIL_REGEX, PHONE_NUMBER_REGEX } from '@/utils/regex'
+import { EMAIL_REGEX, FIRST_ALPHABET, PHONE_NUMBER_REGEX } from '@/utils/regex'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -60,7 +60,24 @@ export const LoginForm = ({
             phoneOrEmail: '',
         },
     })
+    const { setValue } = form
     const { errors, isValid } = form.formState
+
+    /**
+     *
+     * This is custom handleChange to prevent user from adding space, -, (,)
+     */
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        let input = e.target.value.replace(' ', '')
+
+        // Check if the input contains only numbers (potential phone number)
+        const startsWithLetter = FIRST_ALPHABET.test(input)
+
+        if (!startsWithLetter) {
+            input = input.replace('-', '').replace('(', '').replace(')', '')
+        }
+        setValue('phoneOrEmail', input, { shouldValidate: true })
+    }
 
     const onSubmit = async (values: FormSchema) => {
         if (values.phoneOrEmail) {
@@ -106,6 +123,7 @@ export const LoginForm = ({
                                             errors.phoneOrEmail?.message
                                         }
                                         {...field}
+                                        onChange={handleChange}
                                     />
                                 </FormControl>
                             </FormItem>
