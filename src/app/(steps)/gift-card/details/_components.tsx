@@ -22,7 +22,7 @@ import { CartAvailableGiftCardItem } from '@/lib/graphql/types'
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { useUserStore } from '@/lib/zustand/stores/user'
-import { formatPrice } from '@/utils/helpers'
+import { formatPrice, manualDateFormatting } from '@/utils/helpers'
 import { useRedirect } from '@/utils/hooks'
 import { EMAIL_REGEX } from '@/utils/regex'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -59,22 +59,30 @@ export const GiftCardDetails = () => {
             clientInformation: state.clientInformation,
         }))
     )
-    const form = useForm<FormSchema>({
-        resolver: zodResolver(formSchema),
-    })
     const {
         giftCardAmount,
         updateGiftEmailFulfillment,
         selectedItems,
         cartId,
+        giftEmailFulfillment,
     } = useCartStore(
         useShallow((state) => ({
             giftCardAmount: state.giftCardAmount,
             updateGiftEmailFulfillment: state.updateGiftEmailFulfillment,
             selectedItems: state.cart?.selectedItems,
             cartId: state.cartId,
+            giftEmailFulfillment: state.giftEmailFulfillment,
         }))
     )
+    const form = useForm<FormSchema>({
+        resolver: zodResolver(formSchema),
+        defaultValues: {
+            fromName: giftEmailFulfillment?.senderName ?? '',
+            recipientEmail: giftEmailFulfillment?.recipientEmail ?? '',
+            recipientName: giftEmailFulfillment?.recipientName ?? '',
+        },
+    })
+
     const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false)
     const redirect = useRedirect()
     const { errors } = form.formState
@@ -105,7 +113,7 @@ export const GiftCardDetails = () => {
             recipientEmail: values.recipientEmail,
             recipientName: values.recipientName,
             senderName: values.fromName,
-            deliveryDate: values.sendDate,
+            deliveryDate: manualDateFormatting(values.sendDate),
             messageFromSender: '',
         })
         redirect('gift-card-customization')
