@@ -7,6 +7,7 @@ import {
     GiftCardDesign,
 } from '@/lib/graphql/types'
 import { isValidCardExpiration } from '@/utils/helpers'
+import { format } from 'date-fns'
 import { create } from 'zustand'
 import { DEFAULT_PROFESSIONAL } from './constant'
 
@@ -74,7 +75,15 @@ const initValues: CartStoreValues = {
     selectedTime: null,
     selectedService: null,
     giftCardAmount: 0,
-    giftEmailFulfillment: null,
+    giftEmailFulfillment: {
+        id: '',
+        itemId: '',
+        recipientEmail: '',
+        recipientName: '',
+        senderName: '',
+        deliveryDate: format(new Date(), 'yyyy-MM-dd'),
+        messageFromSender: '',
+    },
     giftCardDesign: null,
     paymentMethods: [],
     availableItems: [],

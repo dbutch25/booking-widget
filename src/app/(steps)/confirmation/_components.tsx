@@ -145,7 +145,7 @@ const AppointmentDateAndTime = () => {
                     {format(
                         new TZDate(
                             selectedTime?.time ?? '',
-                            businessLocationData?.tz
+                            tz ?? businessLocationData?.tz
                         ),
                         'h:mm aa'
                     )}

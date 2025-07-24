@@ -59,22 +59,31 @@ export const GiftCardDetails = () => {
             clientInformation: state.clientInformation,
         }))
     )
-    const form = useForm<FormSchema>({
-        resolver: zodResolver(formSchema),
-    })
     const {
         giftCardAmount,
         updateGiftEmailFulfillment,
         selectedItems,
         cartId,
+        giftEmailFulfillment,
     } = useCartStore(
         useShallow((state) => ({
             giftCardAmount: state.giftCardAmount,
             updateGiftEmailFulfillment: state.updateGiftEmailFulfillment,
             selectedItems: state.cart?.selectedItems,
             cartId: state.cartId,
+            giftEmailFulfillment: state.giftEmailFulfillment,
         }))
     )
+    const form = useForm<FormSchema>({
+        resolver: zodResolver(formSchema),
+        defaultValues: {
+            fromName: giftEmailFulfillment?.senderName ?? '',
+            recipientEmail: giftEmailFulfillment?.recipientEmail ?? '',
+            recipientName: giftEmailFulfillment?.recipientName ?? '',
+            sendDate: new Date(giftEmailFulfillment?.deliveryDate),
+        },
+    })
+
     const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false)
     const redirect = useRedirect()
     const { errors } = form.formState
@@ -105,7 +114,7 @@ export const GiftCardDetails = () => {
             recipientEmail: values.recipientEmail,
             recipientName: values.recipientName,
             senderName: values.fromName,
-            deliveryDate: values.sendDate,
+            deliveryDate: format(values.sendDate, 'yyyy-MM-dd'),
             messageFromSender: '',
         })
         redirect('gift-card-customization')
