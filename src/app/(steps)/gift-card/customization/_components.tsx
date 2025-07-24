@@ -17,7 +17,6 @@ import { useCartStore } from '@/lib/zustand/stores/cart'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
 import { formatPrice } from '@/utils/helpers'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { format } from 'date-fns'
 import Image from 'next/image'
 import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
@@ -95,13 +94,10 @@ export const GiftCardCustomization = () => {
     }, [serviceCategory, selectedGiftCardDesign, giftCardDesignOptions])
 
     const onSubmit = async (values: FormSchema) => {
+        console.log('Customization', giftEmailFulfillment?.deliveryDate)
         const payload: CreateCartGiftCardItemEmailFulfillmentInput = {
             ...(giftEmailFulfillment as CreateCartGiftCardItemEmailFulfillmentInput),
             messageFromSender: values.messageFromSender,
-            deliveryDate: format(
-                giftEmailFulfillment?.deliveryDate,
-                'yyyy-MM-dd'
-            ),
         }
         updateGiftEmailFulfillment(payload)
         createCartGiftCardItemEmailFulfillment(payload)

@@ -7,7 +7,6 @@ import {
     GiftCardDesign,
 } from '@/lib/graphql/types'
 import { isValidCardExpiration } from '@/utils/helpers'
-import { format } from 'date-fns'
 import { create } from 'zustand'
 import { DEFAULT_PROFESSIONAL } from './constant'
 
@@ -81,7 +80,6 @@ const initValues: CartStoreValues = {
         recipientEmail: '',
         recipientName: '',
         senderName: '',
-        deliveryDate: format(new Date(), 'yyyy-MM-dd'),
         messageFromSender: '',
     },
     giftCardDesign: null,

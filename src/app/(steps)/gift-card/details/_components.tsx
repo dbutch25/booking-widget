@@ -22,7 +22,7 @@ import { CartAvailableGiftCardItem } from '@/lib/graphql/types'
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { useUserStore } from '@/lib/zustand/stores/user'
-import { formatPrice } from '@/utils/helpers'
+import { formatPrice, manualDateFormatting } from '@/utils/helpers'
 import { useRedirect } from '@/utils/hooks'
 import { EMAIL_REGEX } from '@/utils/regex'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -80,7 +80,6 @@ export const GiftCardDetails = () => {
             fromName: giftEmailFulfillment?.senderName ?? '',
             recipientEmail: giftEmailFulfillment?.recipientEmail ?? '',
             recipientName: giftEmailFulfillment?.recipientName ?? '',
-            sendDate: new Date(giftEmailFulfillment?.deliveryDate),
         },
     })
 
@@ -107,6 +106,9 @@ export const GiftCardDetails = () => {
     }, [clientInformation])
 
     const onSubmit = async (values: FormSchema) => {
+        // console added for US timezone testing
+        console.log('Gift card details', values.sendDate)
+        console.log(manualDateFormatting(values.sendDate))
         /** Updating it to store as gift card message is in next screen */
         updateGiftEmailFulfillment({
             id: cartId ?? '',
@@ -114,7 +116,7 @@ export const GiftCardDetails = () => {
             recipientEmail: values.recipientEmail,
             recipientName: values.recipientName,
             senderName: values.fromName,
-            deliveryDate: format(values.sendDate, 'yyyy-MM-dd'),
+            deliveryDate: manualDateFormatting(values.sendDate),
             messageFromSender: '',
         })
         redirect('gift-card-customization')
