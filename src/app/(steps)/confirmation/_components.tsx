@@ -23,7 +23,7 @@ import { useGlobalStore } from '@/lib/zustand/stores/global'
 import { useLocationStore } from '@/lib/zustand/stores/location'
 import { convertToHoursMinutes, formatPrice } from '@/utils/helpers'
 import { TZDate } from '@date-fns/tz'
-import { addMinutes, format, parseISO } from 'date-fns'
+import { addMinutes, format, parse, parseISO } from 'date-fns'
 import Link from 'next/link'
 import { useMemo } from 'react'
 import { useShallow } from 'zustand/shallow'
@@ -202,6 +202,12 @@ const AppointmentDetails = () => {
         return null
     }
 
+    const formateDeliveryDate = (date: string) => {
+        const parsedDate = parse(date, 'yyyy-MM-dd', new Date())
+        const formattedDate = format(parsedDate, 'EEEE, LLLL do')
+        return formattedDate
+    }
+
     return (
         <div className="py-6 border-b border-border-secondary">
             {/* Appointment Date time */}
@@ -301,9 +307,8 @@ const AppointmentDetails = () => {
                                     >
                                         Send Date:{' '}
                                         <span className="font-normal">
-                                            {format(
-                                                giftEmailFulfillment?.deliveryDate,
-                                                'EEEE, LLLL do'
+                                            {formateDeliveryDate(
+                                                giftEmailFulfillment.deliveryDate
                                             )}
                                         </span>
                                     </Typography>

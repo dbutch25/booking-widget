@@ -94,7 +94,6 @@ export const GiftCardCustomization = () => {
     }, [serviceCategory, selectedGiftCardDesign, giftCardDesignOptions])
 
     const onSubmit = async (values: FormSchema) => {
-        console.log('Customization', giftEmailFulfillment?.deliveryDate)
         const payload: CreateCartGiftCardItemEmailFulfillmentInput = {
             ...(giftEmailFulfillment as CreateCartGiftCardItemEmailFulfillmentInput),
             messageFromSender: values.messageFromSender,

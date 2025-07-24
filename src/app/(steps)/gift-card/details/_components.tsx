@@ -106,9 +106,6 @@ export const GiftCardDetails = () => {
     }, [clientInformation])
 
     const onSubmit = async (values: FormSchema) => {
-        // console added for US timezone testing
-        console.log('Gift card details', values.sendDate)
-        console.log(manualDateFormatting(values.sendDate))
         /** Updating it to store as gift card message is in next screen */
         updateGiftEmailFulfillment({
             id: cartId ?? '',
