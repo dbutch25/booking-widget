@@ -93,7 +93,7 @@ export const StylistSelection = () => {
                 value={selectedStaff.id}
                 onValueChange={(value) => onStaffChange(value)}
             >
-                <SelectTrigger className="w-[222px]" role="stylist-dropdown">
+                <SelectTrigger className="w-[280px]" role="stylist-dropdown">
                     <SelectValue placeholder="Select a fruit" />
                 </SelectTrigger>
                 <SelectContent>

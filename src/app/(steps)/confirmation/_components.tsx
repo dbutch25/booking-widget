@@ -23,7 +23,7 @@ import { useGlobalStore } from '@/lib/zustand/stores/global'
 import { useLocationStore } from '@/lib/zustand/stores/location'
 import { convertToHoursMinutes, formatPrice } from '@/utils/helpers'
 import { TZDate } from '@date-fns/tz'
-import { addMinutes, format, parseISO } from 'date-fns'
+import { addMinutes, format, parse, parseISO } from 'date-fns'
 import Link from 'next/link'
 import { useMemo } from 'react'
 import { useShallow } from 'zustand/shallow'
@@ -145,7 +145,7 @@ const AppointmentDateAndTime = () => {
                     {format(
                         new TZDate(
                             selectedTime?.time ?? '',
-                            businessLocationData?.tz
+                            tz ?? businessLocationData?.tz
                         ),
                         'h:mm aa'
                     )}
@@ -200,6 +200,12 @@ const AppointmentDetails = () => {
 
     if (!serviceCategory) {
         return null
+    }
+
+    const formateDeliveryDate = (date: string) => {
+        const parsedDate = parse(date, 'yyyy-MM-dd', new Date())
+        const formattedDate = format(parsedDate, 'EEEE, LLLL do')
+        return formattedDate
     }
 
     return (
@@ -301,9 +307,8 @@ const AppointmentDetails = () => {
                                     >
                                         Send Date:{' '}
                                         <span className="font-normal">
-                                            {format(
-                                                giftEmailFulfillment?.deliveryDate,
-                                                'EEEE, LLLL do'
+                                            {formateDeliveryDate(
+                                                giftEmailFulfillment.deliveryDate
                                             )}
                                         </span>
                                     </Typography>
@@ -405,7 +410,10 @@ const WhatNext = () => {
                 speedy check-in.
             </Typography>
             <div>
-                <Link href="https://blvd.app/s/4lIb5Tt" target="_blank">
+                <Link
+                    href="https://blvd.app/@myodetox/appointments"
+                    target="_blank"
+                >
                     <Button
                         variant={'default'}
                         size={'small'}

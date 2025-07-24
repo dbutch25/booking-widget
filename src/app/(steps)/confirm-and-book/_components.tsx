@@ -39,7 +39,7 @@ import { formatPrice, isValidCardExpiration } from '@/utils/helpers'
 import { useRedirect } from '@/utils/hooks'
 import { TZDate } from '@date-fns/tz'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { format, format as formatDate } from 'date-fns'
+import { format, format as formatDate, parse } from 'date-fns'
 import Image from 'next/image'
 import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -243,6 +243,12 @@ const GiftCardDetails = () => {
         }))
     )
 
+    const formateDeliveryDate = (date: string) => {
+        const parsedDate = parse(date, 'yyyy-MM-dd', new Date())
+        const formattedDate = format(parsedDate, 'EEEE, LLLL do')
+        return formattedDate
+    }
+
     return (
         <>
             <GiftCardDesign />
@@ -268,9 +274,8 @@ const GiftCardDetails = () => {
                 <div className="flex gap-3">
                     <Typography variant={'body'}>Send Date</Typography>
                     <Typography variant={'body'} className="text-right flex-1">
-                        {format(
-                            giftEmailFulfillment?.deliveryDate,
-                            'EEEE, LLLL do'
+                        {formateDeliveryDate(
+                            giftEmailFulfillment?.deliveryDate
                         )}
                     </Typography>
                 </div>
