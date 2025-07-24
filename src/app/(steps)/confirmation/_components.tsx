@@ -405,7 +405,10 @@ const WhatNext = () => {
                 speedy check-in.
             </Typography>
             <div>
-                <Link href="https://blvd.app/s/4lIb5Tt" target="_blank">
+                <Link
+                    href="https://blvd.app/@myodetox/appointments"
+                    target="_blank"
+                >
                     <Button
                         variant={'default'}
                         size={'small'}

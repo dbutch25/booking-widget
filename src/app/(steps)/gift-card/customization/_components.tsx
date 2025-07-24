@@ -15,7 +15,9 @@ import { useBusinessLocation } from '@/lib/react-query/queries/business-location
 import { cn } from '@/lib/tailwind'
 import { useCartStore } from '@/lib/zustand/stores/cart'
 import { useGlobalStore } from '@/lib/zustand/stores/global'
+import { useLocationStore } from '@/lib/zustand/stores/location'
 import { formatPrice } from '@/utils/helpers'
+import { TZDate } from '@date-fns/tz'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format } from 'date-fns'
 import Image from 'next/image'
@@ -72,6 +74,7 @@ export const GiftCardCustomization = () => {
         }
         return []
     }, [businessData?.onlineGiftCardSettings])
+    const { tz } = useLocationStore()
 
     const { createCartGiftCardItemEmailFulfillment } =
         useCreateCartGiftCardItemEmailFulfillment()
@@ -99,7 +102,10 @@ export const GiftCardCustomization = () => {
             ...(giftEmailFulfillment as CreateCartGiftCardItemEmailFulfillmentInput),
             messageFromSender: values.messageFromSender,
             deliveryDate: format(
-                giftEmailFulfillment?.deliveryDate,
+                new TZDate(
+                    giftEmailFulfillment?.deliveryDate,
+                    tz ?? businessData?.tz
+                ),
                 'yyyy-MM-dd'
             ),
         }
