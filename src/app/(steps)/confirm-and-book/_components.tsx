@@ -276,7 +276,7 @@ const GiftCardDetails = () => {
                 </div>
                 {giftEmailFulfillment?.messageFromSender && (
                     <div className="flex gap-3 pt-4">
-                        <div className="flex-1">
+                        <div className="flex-1 overflow-hidden">
                             <Typography
                                 variant={'body'}
                                 weight={'semi-bold'}
