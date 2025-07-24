@@ -227,6 +227,9 @@ export const GiftCardDetails = () => {
                                                         {
                                                             'text-text-primary':
                                                                 field.value,
+                                                            'border-border-destructive':
+                                                                errors.sendDate
+                                                                    ?.message,
                                                         }
                                                     )}
                                                 >
