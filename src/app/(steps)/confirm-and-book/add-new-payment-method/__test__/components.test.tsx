@@ -96,10 +96,10 @@ describe('Add new payment method', () => {
                 screen.getByText('Please enter valid name')
             ).toBeInTheDocument()
             expect(
-                screen.getByText('Please enter valid credit card number')
+                screen.getByText('Please enter a valid credit card number')
             ).toBeInTheDocument()
             expect(
-                screen.getByText('Please enter valid card expiration')
+                screen.getByText('Please enter a valid card expiration')
             ).toBeInTheDocument()
             expect(
                 screen.getByText('Please enter a valid security code')

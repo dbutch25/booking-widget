@@ -46,6 +46,7 @@ query GetStaffVariant($cartId: ID!, $itemId: ID!) {
                         lastName
                         bio
                         id
+                        avatar
                     }
                 }
             }

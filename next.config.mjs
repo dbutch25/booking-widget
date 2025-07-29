@@ -7,6 +7,18 @@ const nextConfig = {
                 protocol: 'https',
                 hostname: 'static.joinboulevard.com',
             },
+            {
+                protocol: 'https',
+                hostname: 'dashboard.boulevard.io',
+            },
+            {
+                protocol: 'https',
+                hostname: 's3.amazonaws.com',
+            },
+            {
+                protocol: 'https',
+                hostname: 'sandbox.joinblvd.com',
+            },
         ],
     },
 }

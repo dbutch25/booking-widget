@@ -23,7 +23,7 @@ const formSchema = z
                 return EMAIL_REGEX.test(value) || PHONE_NUMBER_REGEX.test(value)
             },
             {
-                message: 'Please enter valid email or phone number',
+                message: 'Please enter a valid email or phone number',
             }
         ),
     })

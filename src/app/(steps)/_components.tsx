@@ -165,18 +165,7 @@ export const StepContinue = () => {
                 itemName: selectedService.item.name,
             })
         } else if (selectedStaff.id !== DEFAULT_PROFESSIONAL.id) {
-            /**
-             * if selected service has no staff assigned
-             */
-            if (
-                (selectedService && !selectedService.selectedStaffVariant) ||
-                (selectedService &&
-                    selectedService.selectedStaffVariant &&
-                    selectedService.selectedStaffVariant.id !==
-                        selectedStaff.id)
-            ) {
-                addStaffVariant()
-            }
+            addStaffVariant()
         }
         reserveCartBookableItems()
     }
