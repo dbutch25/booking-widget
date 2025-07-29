@@ -2879,6 +2879,8 @@ export type Invoice = Node & {
     number: Scalars['String']['output']
     order?: Maybe<Order>
     publishedAt?: Maybe<Scalars['DateTime']['output']>
+    staffEligibleForTips: Array<Staff>
+    /** Staff members who performed services on the associated order and are eligible for tips */
     summary: InvoiceSummary
 }
 
@@ -2889,6 +2891,7 @@ export type InvoiceCollectPaymentInput = {
     id: Scalars['ID']['input']
     orderId: Scalars['ID']['input']
     saveCard?: Scalars['Boolean']['input']
+    tips?: InputMaybe<Array<InvoiceTipInput>>
     token?: InputMaybe<Scalars['ID']['input']>
 }
 
@@ -2921,6 +2924,12 @@ export type InvoiceTip = {
     __typename?: 'InvoiceTip'
     amount: Scalars['Money']['output']
     label: Scalars['String']['output']
+}
+
+export type InvoiceTipInput = {
+    amount?: InputMaybe<Scalars['Money']['input']>
+    percentage?: InputMaybe<Scalars['Percentage']['input']>
+    staffId: Scalars['ID']['input']
 }
 
 /** Type of item */
@@ -10341,6 +10350,7 @@ export type GetStaffVariantQuery = {
                           lastName: string
                           bio?: string | null
                           id: string
+                          avatar?: string | null
                       }
                   }>
               }
@@ -26185,6 +26195,13 @@ export const GetStaffVariantDocument = {
                                                                                             name: {
                                                                                                 kind: 'Name',
                                                                                                 value: 'id',
+                                                                                            },
+                                                                                        },
+                                                                                        {
+                                                                                            kind: 'Field',
+                                                                                            name: {
+                                                                                                kind: 'Name',
+                                                                                                value: 'avatar',
                                                                                             },
                                                                                         },
                                                                                     ],

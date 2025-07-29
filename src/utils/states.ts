@@ -4,7 +4,7 @@ export const States = {
     AS: 'American Samoa',
     AZ: 'Arizona',
     AR: 'Arkansas',
-    CA: 'California',
+    CA: 'Los Angeles',
     CO: 'Colorado',
     CT: 'Connecticut',
     DE: 'Delaware',

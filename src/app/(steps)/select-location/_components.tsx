@@ -15,6 +15,7 @@ import { cn } from '@/lib/tailwind'
 import { useLocationStore } from '@/lib/zustand/stores/location'
 import { useAnalytics } from '@/utils/hooks'
 import { States } from '@/utils/states'
+import Link from 'next/link'
 import { useMemo } from 'react'
 import { useShallow } from 'zustand/shallow'
 import { LocationListSkeleton } from './_skeleton'
@@ -74,17 +75,28 @@ export const LocationList = () => {
 
     if (collapsibleKey) {
         return (
-            <Accordion type="single" collapsible>
-                {Array.from(regionAggregatorMap.entries()).map(
-                    ([regionName, locations]) => (
-                        <RegionContainer
-                            regionName={regionName}
-                            locations={locations}
-                            key={regionName}
-                        />
-                    )
-                )}
-            </Accordion>
+            <>
+                <Accordion type="single" collapsible>
+                    {Array.from(regionAggregatorMap.entries()).map(
+                        ([regionName, locations]) => (
+                            <RegionContainer
+                                regionName={regionName}
+                                locations={locations}
+                                key={regionName}
+                            />
+                        )
+                    )}
+                </Accordion>
+                <div>
+                    <Link
+                        href={'https://www.myodetox.com/locations'}
+                        className="hover:text-primary"
+                        target="_blank"
+                    >
+                        Looking for Canadian location?
+                    </Link>
+                </div>
+            </>
         )
     }
 
@@ -100,6 +112,15 @@ export const LocationList = () => {
                     tz={loc.tz}
                 />
             ))}
+            <div>
+                <Link
+                    href={'https://www.myodetox.com/locations'}
+                    className="hover:text-primary"
+                    target="_blank"
+                >
+                    Looking for Canadian location?
+                </Link>
+            </div>
         </>
     )
 }

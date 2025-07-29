@@ -18,7 +18,11 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Typography } from '@/components/ui/typography'
-import { CartItemCardPaymentMethod, CategoryType } from '@/lib/graphql/types'
+import {
+    CartBookableItem,
+    CartItemCardPaymentMethod,
+    CategoryType,
+} from '@/lib/graphql/types'
 import {
     useAddCartOffer,
     useCartClear,
@@ -389,6 +393,9 @@ const ServiceItemDetails = () => {
                         if (selectedServices.addOns.includes(service.item.id)) {
                             return null
                         }
+                        const clinician =
+                            (service as CartBookableItem).selectedStaffVariant
+                                ?.staff ?? ''
                         return (
                             <div
                                 className="flex gap-3 relative"
@@ -409,7 +416,9 @@ const ServiceItemDetails = () => {
                                         })}
                                     >
                                         <Typography variant={'body'}>
-                                            {service.item.name}
+                                            {service.item.name}{' '}
+                                            {clinician &&
+                                                `with ${clinician.displayName}`}
                                         </Typography>
                                         <Typography variant={'body'}>
                                             {formatPrice(service.price)}
