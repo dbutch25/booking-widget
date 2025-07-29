@@ -93,7 +93,7 @@ export const LocationList = () => {
                         className="hover:text-primary"
                         target="_blank"
                     >
-                        Looking for Canadian location?
+                        Looking for Canadian Locations? Click here
                     </Link>
                 </div>
             </>
@@ -118,7 +118,7 @@ export const LocationList = () => {
                     className="hover:text-primary"
                     target="_blank"
                 >
-                    Looking for Canadian location?
+                    Looking for Canadian Locations? Click here
                 </Link>
             </div>
         </>
