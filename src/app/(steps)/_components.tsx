@@ -151,7 +151,7 @@ export const StepContinue = () => {
 
     const handleSelectDateAndTime = () => {
         /**
-         * If any professional is selected and other staff is assigned to service
+         * If any Clinician is selected and other staff is assigned to service
          * Then clear cart and add service again without staff variant
          */
         if (

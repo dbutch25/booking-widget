@@ -103,7 +103,7 @@ export const StylistSelection = () => {
                             <div className="flex items-center gap-2">
                                 <StylistIcon value={DEFAULT_PROFESSIONAL.id} />
                                 <Typography variant={'body-small'}>
-                                    Any Professional
+                                    Any Clinician
                                 </Typography>
                             </div>
                         </SelectItem>
