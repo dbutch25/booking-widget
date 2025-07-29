@@ -202,16 +202,23 @@ export const useGetCart = () => {
 
 export const useAddSelectedBookableItem = () => {
     const { data: config } = useBusinessConfig()
-    const { cartId, selectedStaff, selectedItems, updateCart, locationName } =
-        useCartStore(
-            useShallow((state) => ({
-                cartId: state.cartId,
-                selectedStaff: state.selectedStaff,
-                selectedItems: state.cart?.selectedItems,
-                updateCart: state.updateCart,
-                locationName: state.cart?.location?.name,
-            }))
-        )
+    const {
+        cartId,
+        selectedStaff,
+        selectedItems,
+        updateCart,
+        locationName,
+        updateSelectedService,
+    } = useCartStore(
+        useShallow((state) => ({
+            cartId: state.cartId,
+            selectedStaff: state.selectedStaff,
+            selectedItems: state.cart?.selectedItems,
+            updateCart: state.updateCart,
+            locationName: state.cart?.location?.name,
+            updateSelectedService: state.updateSelectedService,
+        }))
+    )
     const { updateToastMessage } = useGlobalStore(
         useShallow((state) => ({
             updateToastMessage: state.updateToastMessage,
@@ -276,6 +283,12 @@ export const useAddSelectedBookableItem = () => {
                         response.data?.addCartSelectedBookableItem?.cart
                             .summary,
                 })
+                if (!variables.isAddOn) {
+                    updateSelectedService(
+                        response.data?.addCartSelectedBookableItem?.cart
+                            .selectedItems[0] as CartBookableItem
+                    )
+                }
             } else {
                 updateToastMessage(
                     FORMATTED_ERROR.GENERIC(config?.businessName ?? ''),

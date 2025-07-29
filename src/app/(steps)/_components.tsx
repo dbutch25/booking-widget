@@ -151,7 +151,7 @@ export const StepContinue = () => {
 
     const handleSelectDateAndTime = () => {
         /**
-         * If any professional is selected and other staff is assigned to service
+         * If any Clinician is selected and other staff is assigned to service
          * Then clear cart and add service again without staff variant
          */
         if (
@@ -165,18 +165,7 @@ export const StepContinue = () => {
                 itemName: selectedService.item.name,
             })
         } else if (selectedStaff.id !== DEFAULT_PROFESSIONAL.id) {
-            /**
-             * if selected service has no staff assigned
-             */
-            if (
-                (selectedService && !selectedService.selectedStaffVariant) ||
-                (selectedService &&
-                    selectedService.selectedStaffVariant &&
-                    selectedService.selectedStaffVariant.id !==
-                        selectedStaff.id)
-            ) {
-                addStaffVariant()
-            }
+            addStaffVariant()
         }
         reserveCartBookableItems()
     }

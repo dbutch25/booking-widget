@@ -2706,6 +2706,10 @@ type Invoice implements Node {
   number: String!
   order: Order
   publishedAt: DateTime
+  staffEligibleForTips: [Staff!]!
+  """
+  Staff members who performed services on the associated order and are eligible for tips
+  """
   summary: InvoiceSummary!
 }
 
@@ -2716,6 +2720,7 @@ input InvoiceCollectPaymentInput {
   id: ID!
   orderId: ID!
   saveCard: Boolean! = false
+  tips: [InvoiceTipInput!]
   token: ID
 }
 
@@ -2744,6 +2749,12 @@ type InvoiceSummary {
 type InvoiceTip {
   amount: Money!
   label: String!
+}
+
+input InvoiceTipInput {
+  amount: Money
+  percentage: Percentage
+  staffId: ID!
 }
 
 """Type of item"""

@@ -1,3 +1,9 @@
+# 0.2.0
+
+-   Location label updated
+-   Validation copy updates
+-   Staff avatar enabled
+
 # 0.1.3
 
 -   Prelaunch prod release

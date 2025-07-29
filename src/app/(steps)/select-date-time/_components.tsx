@@ -37,6 +37,7 @@ import {
     format as formatDate,
     isWithinInterval,
 } from 'date-fns'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { useShallow } from 'zustand/shallow'
 
@@ -102,7 +103,7 @@ export const StylistSelection = () => {
                             <div className="flex items-center gap-2">
                                 <StylistIcon value={DEFAULT_PROFESSIONAL.id} />
                                 <Typography variant={'body-small'}>
-                                    Any Professional
+                                    Any Clinician
                                 </Typography>
                             </div>
                         </SelectItem>
@@ -112,9 +113,20 @@ export const StylistSelection = () => {
                                 key={`stylist-${item.staff.id}`}
                             >
                                 <div className="flex items-center gap-2">
-                                    <StylistIcon
-                                        value={`${item.staff.firstName} ${item.staff.lastName}`}
-                                    />
+                                    {item.staff.avatar &&
+                                    !item.staff.avatar.includes('default') ? (
+                                        <Image
+                                            width={32}
+                                            height={32}
+                                            className="w-8 h-8 rounded-full object-cover object-top"
+                                            src={item.staff.avatar}
+                                            alt={`avatar ${item.staff.firstName}`}
+                                        />
+                                    ) : (
+                                        <StylistIcon
+                                            value={`${item.staff.firstName} ${item.staff.lastName}`}
+                                        />
+                                    )}
                                     <Typography variant={'body-small'}>
                                         {`${item.staff.firstName} ${item.staff.lastName}`}
                                     </Typography>

@@ -29,11 +29,11 @@ const formSchema = z
                 return isDiners
             },
             {
-                message: 'Please enter valid credit card number',
+                message: 'Please enter a valid credit card number',
             }
         ),
         expiration: z.string().regex(CARD_EXPIRATION, {
-            message: 'Please enter valid card expiration',
+            message: 'Please enter a valid card expiration',
         }),
         securityCode: z
             .string()

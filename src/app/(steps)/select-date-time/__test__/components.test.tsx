@@ -68,7 +68,7 @@ describe('Select Date and Time', () => {
     it('renders the select dropdown with staff options', () => {
         render(<StylistSelection />)
 
-        expect(screen.getByText('Any Professional')).toBeInTheDocument()
+        expect(screen.getByText('Any Clinician')).toBeInTheDocument()
     })
 
     it('renders calendar and dates', () => {
