@@ -46,7 +46,7 @@ export const useGetStaffVariant = () => {
         isPending: isGetStaffVariantPending,
         error: staffVariantError,
     } = useQuery({
-        queryKey: ['get-staff-variant', cartId],
+        queryKey: ['get-staff-variant', { cartId, selectedItems }],
         queryFn: () => {
             if (!cartId && !selectedItems) {
                 throw new Error('Cart information not available')

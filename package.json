@@ -1,6 +1,6 @@
 {
     "name": "myo-detox-booking-widget",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "private": true,
     "packageManager": "pnpm@9.10.0",
     "scripts": {
