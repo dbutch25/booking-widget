@@ -1,3 +1,7 @@
+# 0.2.1
+
+-   Update staff dropdown on service change
+
 # 0.2.0
 
 -   Location label updated
