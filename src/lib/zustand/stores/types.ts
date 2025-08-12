@@ -57,5 +57,6 @@ export type AnalyticsEventPayload = {
     appointment_booked: string
     device_model: string
     device_browser: string
-    amount: string
+    amount: number
+    timestamp: string
 }
