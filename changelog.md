@@ -1,3 +1,8 @@
+# 0.2.2
+
+-   For all GTM events, added timestamp
+-   All purchase events payload update for amount
+
 # 0.2.1
 
 -   Update staff dropdown on service change

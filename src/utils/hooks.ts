@@ -269,6 +269,7 @@ export const useAnalytics = () => {
                 ...payload,
                 eventProps: {
                     ...value,
+                    timestamp: new Date().toString(),
                 },
             }
         }

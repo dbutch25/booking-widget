@@ -990,11 +990,11 @@ export const useCheckoutCart = () => {
                 const purchasedItem = updatedCart.selectedItems[0]
                 const payload: Partial<AnalyticsEventPayload> = {
                     location_name: locationName,
+                    amount: updatedCart.summary.subtotal / 100,
                 }
                 if (serviceCategory === CategoryType.Service) {
                     payload.appointment_booked = purchasedItem.item.name
                     payload.appointment_date_and_time = updatedCart.startTime
-                    payload.amount = formatPrice(updatedCart.summary.total)
                     sendEvent('appointment_booked', payload)
                     // Klaviyo event starts
                     triggerKlaviyoEvent({
