@@ -1,3 +1,7 @@
+# 0.2.3
+
+-   Meta conversion API integration
+
 # 0.2.2
 
 -   For all GTM events, added timestamp
