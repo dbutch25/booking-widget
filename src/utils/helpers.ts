@@ -254,3 +254,13 @@ export const manualDateFormatting = (date: Date) => {
 
     return `${year}-${month}-${day}` // e.g. "2025-07-24"
 }
+
+export const hashSHA256 = async (value: string) => {
+    const buf = await crypto.subtle.digest(
+        'SHA-256',
+        new TextEncoder().encode(value)
+    )
+    return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('')
+}
