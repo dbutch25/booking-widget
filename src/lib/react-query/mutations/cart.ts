@@ -56,6 +56,7 @@ import {
     updateSelectedBookableItemAction,
 } from './cart.server'
 import { useTriggerKlaviyoEvent } from './klaviyo'
+import { sendMetaConversionEventAction } from './meta.server'
 
 export const useCreateCart = () => {
     const redirect = useRedirect()
@@ -947,14 +948,16 @@ export const useCheckoutCart = () => {
             serviceCategory: state.serviceCategory,
         }))
     )
-    const { cartId, locationName, giftCardAmount, location } = useCartStore(
-        useShallow((state) => ({
-            cartId: state.cartId,
-            locationName: state.cart?.location?.name,
-            giftCardAmount: state.giftCardAmount,
-            location: state.cart?.location,
-        }))
-    )
+    const { cartId, locationName, giftCardAmount, location, client } =
+        useCartStore(
+            useShallow((state) => ({
+                cartId: state.cartId,
+                locationName: state.cart?.location?.name,
+                giftCardAmount: state.giftCardAmount,
+                location: state.cart?.location,
+                client: state.cart?.clientInformation,
+            }))
+        )
     const sendEvent = useAnalytics()
     const { triggerKlaviyoEvent } = useTriggerKlaviyoEvent()
     const { data: businessLocationData } = useBusinessLocation()
@@ -1016,6 +1019,20 @@ export const useCheckoutCart = () => {
                             ),
                         },
                     })
+                    if (client) {
+                        sendMetaConversionEventAction({
+                            eventName: 'Purchase',
+                            client,
+                            custom_data: {
+                                content_name: purchasedItem.item.name,
+                                content_type: 'service',
+                                value: updatedCart.summary.subtotal / 100,
+                                currency: 'USD',
+                                name: `${client.firstName} ${client.lastName}`,
+                                email: client.email,
+                            },
+                        })
+                    }
                     // Klaviyo event ends
                 }
                 if (serviceCategory === CategoryType.MembershipPlan) {
