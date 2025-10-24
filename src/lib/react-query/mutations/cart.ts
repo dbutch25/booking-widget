@@ -1024,12 +1024,15 @@ export const useCheckoutCart = () => {
                             eventName: 'Purchase',
                             client,
                             custom_data: {
-                                content_name: purchasedItem.item.name,
                                 content_type: 'service',
                                 value: updatedCart.summary.subtotal / 100,
                                 currency: 'USD',
-                                name: `${client.firstName} ${client.lastName}`,
-                                email: client.email,
+                                contents: [
+                                    {
+                                        id: purchasedItem.item.name,
+                                        quantity: 1,
+                                    },
+                                ],
                             },
                         })
                     }

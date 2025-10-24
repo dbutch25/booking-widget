@@ -12,9 +12,14 @@ export const sendMetaConversionEventAction = async ({
 }: {
     eventName: string
     client: CartClientInformation
-    custom_data?: Record<string, string | number>
+    custom_data?: Record<string, string | number | object>
 }) => {
     const hashedEmail = await hashSHA256(client.email.trim().toLowerCase())
+    const hashedPhone = await hashSHA256(client.phoneNumber.trim())
+    const hashedFirstName = await hashSHA256(
+        (client.firstName as string).trim()
+    )
+    const hashedLastName = await hashSHA256((client.lastName as string).trim())
 
     const payload = {
         data: [
@@ -24,6 +29,9 @@ export const sendMetaConversionEventAction = async ({
                 action_source: 'website',
                 user_data: {
                     em: hashedEmail,
+                    ph: hashedPhone,
+                    fn: hashedFirstName,
+                    ln: hashedLastName,
                 },
                 custom_data: {
                     ...custom_data,
