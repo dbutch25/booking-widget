@@ -1,3 +1,7 @@
+# 0.2.4
+
+-   Meta conversion API payload updated
+
 # 0.2.3
 
 -   Meta conversion API integration
