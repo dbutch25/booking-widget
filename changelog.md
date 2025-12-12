@@ -1,3 +1,7 @@
+# 0.2.6
+
+-   Next.js version updated
+
 # 0.2.5
 
 -   Next.js version updated
